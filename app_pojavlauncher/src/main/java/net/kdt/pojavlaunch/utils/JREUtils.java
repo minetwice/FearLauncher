@@ -254,20 +254,6 @@ public class JREUtils {
         }
 
 
-        if ("fear_monster".equals(renderer)) {
-            // The direct-Vulkan profile: the engine renders straight to Vulkan, so the
-            // launcher's job is to make a Vulkan device reachable and to hand the game a
-            // window it can present into.
-            Logger.appendToLog("[FearMonster] Applying the direct-Vulkan profile...");
-            envMap.put("FEAR_RENDERER", "fear_monster");
-            envMap.put("FEAR_MONSTER_ENGINE", "1");
-            envMap.put("FEAR_BIG_CORE_AFFINITY", "1");
-            envMap.put("MESA_NO_ERROR", "1");
-            if (GLInfoUtils.getGlInfo().isAdreno() && !PREF_ZINK_PREFER_SYSTEM_DRIVER) {
-                setUseTurnip(true);
-                Logger.appendToLog("[FearMonster] Adreno: requesting the Mesa Turnip Vulkan ICD");
-            }
-        }
 
         envMap.put("FORCE_VSYNC", String.valueOf(LauncherPreferences.PREF_FORCE_VSYNC));
         envMap.put("MESA_GLSL_CACHE_DIR", Tools.DIR_CACHE.getAbsolutePath());
@@ -306,7 +292,7 @@ public class JREUtils {
             setUseTurnip(true);
         } else if (GLInfoUtils.getGlInfo().isArm()
                 && ("turnip_zink".equals(renderer) || "vulkan_zink".equals(renderer)
-                    || "fear_monster".equals(renderer))) {
+                    )) {
             /* FEAR: the engine runs on PanVK on Mali.
                PanVK is Mesa's Mali Vulkan driver - the same ICD the zink renderers already use on
                this hardware, and the reason their Vulkan side works. fear_monster was not in this
@@ -314,7 +300,7 @@ public class JREUtils {
                one driver on this device nobody has tested the engine against. */
             setUsePanvk(true);
             Logger.appendToLog("[PanVK] Mali detected \u2014 using PanVK ICD"
-                    + ("fear_monster".equals(renderer) ? " for the engine" : " under Zink"));
+                    );
         }
         if(LauncherPreferences.PREF_FREEDRENO_SYSMEM) {
             envMap.put("FD_MESA_DEBUG", "sysmem");
@@ -491,15 +477,7 @@ public class JREUtils {
         // library LWJGL is told to use is the Vulkan loader. This path must not ask LWJGL
         // for OpenGL at all - the engine renders straight to Vulkan - and that is the only
         // thing that distinguishes it from the renderer it borrows the setup from.
-        /* FEAR: the engine still needs a real OpenGL library here.
-           This returned libvulkan.so, which GameRunner passes as -Dorg.lwjgl.opengl.libname -
-           so LWJGL tried to open the Vulkan loader as if it were libGL and failed:
-             [LWJGL] Failed to load a library
-             Platform/architecture mismatch detected for module: org.lwjgl.opengl
-           Minecraft 1.21.11 loads org.lwjgl.opengl whether or not anything draws with it, and
-           the engine has no GL layer of its own to offer instead. libltw.so is what the other
-           GL paths hand back and it satisfies that load. */
-        if ("fear_monster".equals(renderer)) return "libltw.so";
+
         return renderLibrary;
     }
 
