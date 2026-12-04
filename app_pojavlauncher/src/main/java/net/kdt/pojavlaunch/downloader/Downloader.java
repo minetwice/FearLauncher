@@ -38,7 +38,7 @@ public class Downloader {
      * stalled and aborted instead of spinning forever. A single socket read already gives up
      * after {@link DownloadUtils#READ_TIMEOUT_MS}, so this is only a last-resort backstop.
      */
-    private static final long STALL_TIMEOUT_MS = 120_000L;
+    private static final long STALL_TIMEOUT_MS = 300_000L;
     /** Upper bound for the metadata-completion phase (HEAD/sha1 lookups); a backstop only. */
     private static final long METADATA_TIMEOUT_MS = 300_000L;
     /**
