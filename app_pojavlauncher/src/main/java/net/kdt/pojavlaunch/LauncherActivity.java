@@ -178,6 +178,11 @@ public class LauncherActivity extends BaseActivity {
         }
         String normalizedVersionId = AsyncMinecraftDownloader.normalizeVersionId(selectedInstance.versionId);
         JMinecraftVersionList.Version mcVersion = AsyncMinecraftDownloader.getListedVersion(normalizedVersionId);
+        /* FEAR: hold a foreground service while this download runs.
+           Without it Android cuts the network once the launcher is backgrounded, and the download
+           stops mid-file with nothing in the log to explain it. Released in onDestroy, which runs
+           whether the download finished, failed or the activity was left. */
+        net.kdt.pojavlaunch.downloader.DownloadService.acquire(this);
         new MinecraftDownloader().start(
                 this.getAssets(),
                 mcVersion,
@@ -411,6 +416,8 @@ public class LauncherActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        net.kdt.pojavlaunch.downloader.DownloadService.release(this);
+
         super.onDestroy();
         if (mProgressLayout != null) {
             mProgressLayout.cleanUpObservers();
