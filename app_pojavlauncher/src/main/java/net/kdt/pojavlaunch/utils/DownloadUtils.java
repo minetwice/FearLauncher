@@ -17,13 +17,13 @@ public class DownloadUtils {
     public static final String USER_AGENT = Tools.APP_NAME;
 
     /** How long we wait for the TCP connection to be established. */
-    public static final int CONNECT_TIMEOUT_MS = 8000;
+    public static final int CONNECT_TIMEOUT_MS = 15000;
     /** How long a single socket read may stall before we give up on it. */
-    public static final int READ_TIMEOUT_MS = 30000;
+    public static final int READ_TIMEOUT_MS = 60000;
     /** How many times a whole download is attempted before it is reported as failed. */
-    public static final int MAX_DOWNLOAD_ATTEMPTS = 4;
+    public static final int MAX_DOWNLOAD_ATTEMPTS = 6;
     /** Base delay between two attempts; grows linearly with the attempt number. */
-    private static final long RETRY_BACKOFF_MS = 700L;
+    private static final long RETRY_BACKOFF_MS = 1500L;
     /** HTTP 416: the server rejected the resume range because the local file is already complete. */
     private static final int HTTP_RANGE_NOT_SATISFIABLE = 416;
 
