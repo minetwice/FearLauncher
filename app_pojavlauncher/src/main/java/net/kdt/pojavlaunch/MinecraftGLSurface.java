@@ -608,8 +608,14 @@ public class MinecraftGLSurface extends View implements GrabListener, GamepadEna
                 }
             } catch (Throwable ignored) {}
         }
-        MCOptionUtils.set("overrideWidth", String.valueOf(fearSwap ? windowHeight : windowWidth));
-        MCOptionUtils.set("overrideHeight", String.valueOf(fearSwap ? windowWidth : windowHeight));
+        /* FEAR: the override size follows the window, always.
+           These two were swapped whenever fearSwap was set, so a launch wrote the height into
+           overrideWidth and the width into overrideHeight - the game then rendered at a size with
+           the wrong shape, and on screen that is a picture that fills part of the view, or shrinks,
+           or lands off-centre. The swap was there for a renderer that presented rotated; that path
+           is gone, and a plain window-sized override is correct for everything left. */
+        MCOptionUtils.set("overrideWidth", String.valueOf(windowWidth));
+        MCOptionUtils.set("overrideHeight", String.valueOf(windowHeight));
         MCOptionUtils.save();
         getMcScale();
         fearMouseReset();
