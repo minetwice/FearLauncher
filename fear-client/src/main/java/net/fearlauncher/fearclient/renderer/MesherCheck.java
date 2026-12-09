@@ -67,6 +67,27 @@ public final class MesherCheck {
         mesher.mesh(new Single(), 0, 0, 0, mesh);
         failures += expect("single block -> 6 quads", 6 * 4, mesh.vertexCount());
 
+        // --- MeshQueue: refuses past its ceiling rather than growing without bound ---
+        MeshQueue q = new MeshQueue(16);
+        SectionMesh dummy = new SectionMesh();
+        int accepted = 0;
+        for (int i = 0; i < 40; i++) {
+            if (q.offer(new MeshQueue.Entry(0, i, 0, dummy))) accepted++;
+        }
+        failures += expect("queue accepts up to capacity", 16, accepted);
+        failures += expect("queue reports the refusals", 24, q.dropped());
+
+        // --- UploadScheduler: backs off on a slow frame, grows on a fast one ---
+        UploadScheduler sched = new UploadScheduler();
+        int start = sched.budget();
+        sched.observeFrame(30_000_000L);                 // 30 ms, slow
+        failures += expect("slow frame halves the budget", Math.max(1, start / 2), sched.budget());
+        sched.observeFrame(5_000_000L);                  // 5 ms, fast
+        failures += expect("fast frame grows the budget",
+                Math.min(UploadScheduler.MAX_PER_FRAME, Math.max(1, start / 2) + 1), sched.budget());
+        for (int i = 0; i < 50; i++) sched.observeFrame(1_000_000L);
+        failures += expect("budget is capped", UploadScheduler.MAX_PER_FRAME, sched.budget());
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
