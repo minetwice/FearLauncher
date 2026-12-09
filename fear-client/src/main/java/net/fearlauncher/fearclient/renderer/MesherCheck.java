@@ -53,10 +53,11 @@ public final class MesherCheck {
         mesher.mesh(new Flat(16), 0, 0, 0, mesh);
         failures += expect("full solid section -> 1 quad", 4, mesh.vertexCount());
 
-        // Flat at height 1: the top layer is exposed (one quad) and the four sides of the slab
-        // are exposed as well (one quad per side, since the run is 16 long).
+        /* Flat is an infinite world, so the neighbours to the side are solid too and the sides of
+           the slab are hidden - only the top is exposed, and it merges to one quad. The earlier
+           expectation of five quads was wrong, not the mesher. */
         mesher.mesh(new Flat(1), 0, 0, 0, mesh);
-        failures += expect("one-block slab -> 5 quads", 5 * 4, mesh.vertexCount());
+        failures += expect("one-block slab -> 1 quad", 4, mesh.vertexCount());
 
         // Solid everywhere: nothing is exposed, so nothing should be emitted.
         mesher.mesh(new Solid(), 0, 0, 0, mesh);

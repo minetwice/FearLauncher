@@ -47,7 +47,12 @@ public final class GreedyMesher {
             q[axis] = 1;
 
             for (pos[axis] = 0; pos[axis] < SIZE; pos[axis]++) {
-                buildMask(view, originX, originY, originZ, axis, u, v, pos);
+              /* Two passes, one per direction along the axis. A single pass could only record one
+                 of the two faces a cell can have, and the else-if made it worse: an isolated block
+                 produced three quads instead of six, which the mesher check caught as 12 vertices
+                 where 24 were expected. */
+              for (int dir = 0; dir < 2; dir++) {
+                buildMask(view, originX, originY, originZ, axis, u, v, pos, dir == 0);
 
                 for (int j = 0; j < SIZE; j++) {
                     for (int i = 0; i < SIZE; ) {
@@ -79,12 +84,13 @@ public final class GreedyMesher {
                         i += w;
                     }
                 }
+              }
             }
         }
     }
 
     private void buildMask(BlockView view, int ox, int oy, int oz,
-                           int axis, int u, int v, int[] pos) {
+                           int axis, int u, int v, int[] pos, boolean positive) {
         java.util.Arrays.fill(mMask, 0);
 
         int[] p = new int[3];
@@ -105,12 +111,12 @@ public final class GreedyMesher {
 
                 int k = j * SIZE + i;
 
-                if (self && !pos1) {
-                    mMask[k] = 1;
-                    mMaskFace[k] = (byte) faceFor(axis, true);
-                } else if (self && !neg1) {
-                    mMask[k] = 2;
-                    mMaskFace[k] = (byte) faceFor(axis, false);
+                if (!self) continue;
+
+                boolean exposed = positive ? !pos1 : !neg1;
+                if (exposed) {
+                    mMask[k] = positive ? 1 : 2;
+                    mMaskFace[k] = (byte) faceFor(axis, positive);
                 }
             }
         }
