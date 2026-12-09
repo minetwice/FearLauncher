@@ -88,10 +88,32 @@ public final class MesherCheck {
         for (int i = 0; i < 50; i++) sched.observeFrame(1_000_000L);
         failures += expect("budget is capped", UploadScheduler.MAX_PER_FRAME, sched.budget());
 
+        // --- LightingModel ---
+        failures += expectFloat("open corner is fully lit", 1.0f,
+                LightingModel.ao(false, false, false));
+        failures += expectFloat("three sides is darkest", 0.48f,
+                LightingModel.ao(true, true, true));
+        failures += expectFloat("two sides is darker than one",
+                -1f, LightingModel.ao(true, true, false) < LightingModel.ao(true, false, false) ? -1f : 1f);
+
+        // 0x50 = block 5, sky 0 ; 0x30 = block 3, sky 0 -> average 0x40
+        failures += expect("light average keeps the nibbles apart", 0x40,
+                LightingModel.average((byte) 0x50, (byte) 0x30) & 0xFF);
+
+        // full sky, no block light: shading must not touch the sky nibble
+        failures += expect("shading leaves sky alone", 0x0F,
+                LightingModel.shade((byte) 0x0F, 0.48f) & 0xFF);
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
         if (failures != 0) System.exit(1);
+    }
+
+    private static int expectFloat(String what, float want, float got) {
+        boolean ok = Math.abs(want - got) < 1e-4f;
+        System.out.printf("%-34s want %6.3f got %6.3f %s%n", what, want, got, ok ? "ok" : "FAIL");
+        return ok ? 0 : 1;
     }
 
     private static int expect(String what, int wantVertices, int gotVertices) {
