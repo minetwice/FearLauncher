@@ -1,0 +1,81 @@
+package net.fearlauncher.fearclient.renderer;
+
+/**
+ * Runs the mesher against hand-built worlds and prints what came out.
+ *
+ * <p>A main method rather than a JUnit test on purpose: this module is built per Minecraft
+ * version by CI and has no test harness, but the mesher has no Minecraft types in it either, so
+ * it can be compiled and run on its own. If the numbers here are wrong the geometry is wrong,
+ * and that is much cheaper to find than a hole in the world.
+ */
+public final class MesherCheck {
+    private MesherCheck() {}
+
+    /** A world that is solid below y and air above. */
+    private static final class Flat implements BlockView {
+        final int height;
+        Flat(int h) { height = h; }
+        @Override public boolean isOpaque(int x, int y, int z) { return y < height; }
+        @Override public void faceUv(int x, int y, int z, int f, float[] o) {
+            o[0] = 0; o[1] = 0; o[2] = 1; o[3] = 1;
+        }
+        @Override public byte lightAt(int x, int y, int z) { return (byte) 0xFF; }
+    }
+
+    /** A world that is solid everywhere. */
+    private static final class Solid implements BlockView {
+        @Override public boolean isOpaque(int x, int y, int z) { return true; }
+        @Override public void faceUv(int x, int y, int z, int f, float[] o) {
+            o[0] = 0; o[1] = 0; o[2] = 1; o[3] = 1;
+        }
+        @Override public byte lightAt(int x, int y, int z) { return (byte) 0xFF; }
+    }
+
+    /** One block at the origin, nothing else. */
+    private static final class Single implements BlockView {
+        @Override public boolean isOpaque(int x, int y, int z) {
+            return x == 0 && y == 0 && z == 0;
+        }
+        @Override public void faceUv(int x, int y, int z, int f, float[] o) {
+            o[0] = 0; o[1] = 0; o[2] = 1; o[3] = 1;
+        }
+        @Override public byte lightAt(int x, int y, int z) { return (byte) 0xFF; }
+    }
+
+    public static void main(String[] args) {
+        GreedyMesher mesher = new GreedyMesher();
+        SectionMesh mesh = new SectionMesh();
+
+        int failures = 0;
+
+        // A full 16-high solid column: only the top face of the column is exposed, so the whole
+        // section should collapse to a single quad.
+        mesher.mesh(new Flat(16), 0, 0, 0, mesh);
+        failures += expect("full solid section -> 1 quad", 4, mesh.vertexCount());
+
+        // Flat at height 1: the top layer is exposed (one quad) and the four sides of the slab
+        // are exposed as well (one quad per side, since the run is 16 long).
+        mesher.mesh(new Flat(1), 0, 0, 0, mesh);
+        failures += expect("one-block slab -> 5 quads", 5 * 4, mesh.vertexCount());
+
+        // Solid everywhere: nothing is exposed, so nothing should be emitted.
+        mesher.mesh(new Solid(), 0, 0, 0, mesh);
+        failures += expect("enclosed solid -> nothing", 0, mesh.vertexCount());
+
+        // A single block with air around it: six faces, none mergeable.
+        mesher.mesh(new Single(), 0, 0, 0, mesh);
+        failures += expect("single block -> 6 quads", 6 * 4, mesh.vertexCount());
+
+        System.out.println(failures == 0
+                ? "ALL CHECKS PASSED"
+                : failures + " CHECK(S) FAILED");
+        if (failures != 0) System.exit(1);
+    }
+
+    private static int expect(String what, int wantVertices, int gotVertices) {
+        boolean ok = wantVertices == gotVertices;
+        System.out.printf("%-34s want %4d  got %4d  %s%n",
+                what, wantVertices, gotVertices, ok ? "ok" : "FAIL");
+        return ok ? 0 : 1;
+    }
+}
