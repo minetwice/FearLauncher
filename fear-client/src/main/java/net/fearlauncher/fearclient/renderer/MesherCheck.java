@@ -104,6 +104,31 @@ public final class MesherCheck {
         failures += expect("shading leaves sky alone", 0x0F,
                 LightingModel.shade((byte) 0x0F, 0.48f) & 0xFF);
 
+        // --- SectionStore: evicts the least recently used ---
+        SectionStore store = new SectionStore(64);
+        for (int i = 0; i < 100; i++) store.put(i, 0, 0, new SectionMesh());
+        failures += expect("store holds only its capacity", 64, store.size());
+        failures += expect("store counted the evictions", 36, store.evictions());
+
+        // touching an old entry keeps it alive
+        store.clear();
+        SectionStore s2 = new SectionStore(64);
+        for (int i = 0; i < 64; i++) s2.put(i, 0, 0, new SectionMesh());
+        s2.get(0, 0, 0);                       // 0 becomes most recent
+        s2.put(64, 0, 0, new SectionMesh());   // should evict 1, not 0
+        failures += expect("touch keeps a section alive", 1,
+                s2.get(0, 0, 0) != null ? 1 : 0);
+
+        // radius drop
+        /* 20x20 is 400 sections, so the store must hold all of them or eviction confuses the count.
+           The radius test is a circle, not a square: dx*dx+dz*dz <= 16 from the corner (0,0) keeps
+           17 sections - 5 along each axis, tapering to 1 at the diagonal. 81 would be the square. */
+        SectionStore s3 = new SectionStore(512);
+        for (int x = 0; x < 20; x++) for (int z = 0; z < 20; z++) s3.put(x, 0, z, new SectionMesh());
+        failures += expect("store holds the whole 20x20", 400, s3.size());
+        s3.dropBeyond(0, 0, 4);
+        failures += expect("radius drop keeps the 17 in the circle", 17, s3.size());
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
