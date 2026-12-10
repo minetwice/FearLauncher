@@ -129,6 +129,18 @@ public final class MesherCheck {
         s3.dropBeyond(0, 0, 4);
         failures += expect("radius drop keeps the 17 in the circle", 17, s3.size());
 
+        // --- AtlasUv: half-texel inset, and v flipped ---
+        float[] uv = new float[4];
+        AtlasUv.corners(0.25f, 0.25f, 0.5f, 0.5f, 1024, 1024, uv);
+        failures += expectFloat("uv left is inset by half a texel",
+                0.25f + 0.5f / 1024f, uv[0]);
+        failures += expectFloat("uv bottom comes from the sprite top",
+                0.25f + 0.5f / 1024f, uv[3]);
+
+        AtlasUv.cornersRotated(0.25f, 0.25f, 0.5f, 0.5f, 1024, 1024, uv);
+        failures += expectFloat("rotated uv keeps the sprite's own top",
+                0.25f + 0.5f / 1024f, uv[1]);
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
