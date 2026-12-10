@@ -165,6 +165,16 @@ public final class MesherCheck {
         for (int i = 0; i < 200; i++) if (cap.request(i, 0, 0, 0, 0, 0)) acc++;
         failures += expect("planner fills to capacity", 64, acc);
 
+        // --- SectionRenderer.NoOp: the pipeline can run end to end without a GPU ---
+        SectionRenderer r = new SectionRenderer.NoOp();
+        r.init();
+        for (int i = 0; i < 7; i++) r.upload(0, i, 0, new SectionMesh());
+        r.release(0, 0, 0);
+        r.draw(0, 1, 0);
+        r.close();
+        failures += expect("no-op renderer counts its uploads", 7,
+                ((SectionRenderer.NoOp) r).uploads());
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
