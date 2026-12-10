@@ -141,6 +141,30 @@ public final class MesherCheck {
         failures += expectFloat("rotated uv keeps the sprite's own top",
                 0.25f + 0.5f / 1024f, uv[1]);
 
+        // --- RemeshPlanner: nearest first, no duplicates ---
+        RemeshPlanner plan = new RemeshPlanner(64);
+        plan.request(10, 0, 0, 0, 0, 0);     // far
+        plan.request(1, 0, 0, 0, 0, 0);      // near
+        plan.request(5, 0, 0, 0, 0, 0);      // middle
+        RemeshPlanner.Job first = plan.poll();
+        failures += expect("nearest section is meshed first", 1, first == null ? -1 : first.x);
+        RemeshPlanner.Job second = plan.poll();
+        failures += expect("then the middle one", 5, second == null ? -1 : second.x);
+
+        // duplicates are dropped
+        RemeshPlanner d = new RemeshPlanner(64);
+        boolean a1 = d.request(3, 0, 3, 0, 0, 0);
+        boolean a2 = d.request(3, 0, 3, 0, 0, 0);
+        failures += expect("first request accepted", 1, a1 ? 1 : 0);
+        failures += expect("second request refused", 0, a2 ? 1 : 0);
+        failures += expect("only one job queued", 1, d.size());
+
+        // capacity is respected
+        RemeshPlanner cap = new RemeshPlanner(64);
+        int acc = 0;
+        for (int i = 0; i < 200; i++) if (cap.request(i, 0, 0, 0, 0, 0)) acc++;
+        failures += expect("planner fills to capacity", 64, acc);
+
         System.out.println(failures == 0
                 ? "ALL CHECKS PASSED"
                 : failures + " CHECK(S) FAILED");
