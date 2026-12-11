@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.fearlauncher.fearclient.renderer.FearPipeline;
+import net.fearlauncher.fearclient.renderer.RendererFactory;
 import net.fearlauncher.fearclient.renderer.SectionRenderer;
 import net.fearlauncher.fearclient.renderer.WorldBlockView;
 
@@ -82,7 +83,8 @@ public class FearClient implements ClientModInitializer {
         if (sPipeline != null) return;
         sPipeline = new FearPipeline(4096, 512, 2048);
         sView = new WorldBlockView();
-        sPipeline.setRenderer(new SectionRenderer.NoOp());
+        sPipeline.setRenderer(RendererFactory.create());
+        LOG.info("renderer: {}", RendererFactory.gpuAvailable() ? "gpu" : "no-op (not supported on this version)");
         sPipeline.init();
     }
 
