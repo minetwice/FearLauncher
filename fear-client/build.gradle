@@ -1,6 +1,6 @@
 // Fear Client - built per Minecraft version by CI, shipped inside the launcher.
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'fabric-loom' version '1.11-SNAPSHOT'
     id 'maven-publish'
 }
 
