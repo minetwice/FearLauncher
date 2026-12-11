@@ -1,6 +1,5 @@
 package net.fearlauncher.fearclient.renderer;
 
-import net.fearlauncher.fearclient.FearClient;
 
 /**
  * The renderer entry point.
@@ -28,7 +27,7 @@ public final class FearRenderer {
     private static boolean sActive = false;
 
     public static void init() {
-        FearClient.LOG.info("renderer entry point ready");
+        System.out.println("[FearClient] renderer entry point ready");
     }
 
     /** Whether the custom path is drawing. False until the first piece lands. */
