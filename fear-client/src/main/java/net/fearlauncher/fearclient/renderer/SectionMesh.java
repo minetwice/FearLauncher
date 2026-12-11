@@ -95,6 +95,19 @@ public final class SectionMesh {
         mIndexCount += 6;
     }
 
+    /** Copy another mesh's contents, replacing this one's. */
+    public void addFrom(SectionMesh other) {
+        reset();
+        ensureVertices(other.mVertexCount);
+        ensureIndices(other.mIndexCount);
+        System.arraycopy(other.mPositions, 0, mPositions, 0, other.mVertexCount * 3);
+        System.arraycopy(other.mUvs, 0, mUvs, 0, other.mVertexCount * 2);
+        System.arraycopy(other.mLight, 0, mLight, 0, other.mVertexCount);
+        System.arraycopy(other.mIndices, 0, mIndices, 0, other.mIndexCount);
+        mVertexCount = other.mVertexCount;
+        mIndexCount = other.mIndexCount;
+    }
+
     private void ensureVertices(int add) {
         int need = (mVertexCount + add) * 3;
         if (need <= mPositions.length) return;

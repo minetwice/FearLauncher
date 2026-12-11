@@ -27,6 +27,7 @@ public final class WorldBlockView implements BlockView {
     private int mOriginX, mOriginY, mOriginZ;
     private ClientLevel mLevel;
 
+    @Override
     public void setSection(int x, int y, int z) {
         mOriginX = x << 4;
         mOriginY = y << 4;

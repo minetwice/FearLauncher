@@ -15,6 +15,7 @@ public final class MesherCheck {
     private static final class Flat implements BlockView {
         final int height;
         Flat(int h) { height = h; }
+        @Override public void setSection(int sx, int sy, int sz) {}
         @Override public boolean isOpaque(int x, int y, int z) { return y < height; }
         @Override public void faceUv(int x, int y, int z, int f, float[] o) {
             o[0] = 0; o[1] = 0; o[2] = 1; o[3] = 1;
@@ -24,6 +25,7 @@ public final class MesherCheck {
 
     /** A world that is solid everywhere. */
     private static final class Solid implements BlockView {
+        @Override public void setSection(int sx, int sy, int sz) {}
         @Override public boolean isOpaque(int x, int y, int z) { return true; }
         @Override public void faceUv(int x, int y, int z, int f, float[] o) {
             o[0] = 0; o[1] = 0; o[2] = 1; o[3] = 1;
@@ -33,6 +35,7 @@ public final class MesherCheck {
 
     /** One block at the origin, nothing else. */
     private static final class Single implements BlockView {
+        @Override public void setSection(int sx, int sy, int sz) {}
         @Override public boolean isOpaque(int x, int y, int z) {
             return x == 0 && y == 0 && z == 0;
         }

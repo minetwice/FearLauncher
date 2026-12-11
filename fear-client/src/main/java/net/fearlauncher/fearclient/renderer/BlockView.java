@@ -10,6 +10,15 @@ package net.fearlauncher.fearclient.renderer;
  */
 public interface BlockView {
 
+    /**
+     * Point the view at one section, so the coordinates the mesher passes are section-local.
+     *
+     * <p>Part of the interface rather than the implementation because the pipeline has to be able
+     * to move a view from section to section without knowing whether it is backed by a live world
+     * or by a test.
+     */
+    void setSection(int sectionX, int sectionY, int sectionZ);
+
     /** Whether this position hides the face of a neighbour. Air does not. */
     boolean isOpaque(int x, int y, int z);
 
