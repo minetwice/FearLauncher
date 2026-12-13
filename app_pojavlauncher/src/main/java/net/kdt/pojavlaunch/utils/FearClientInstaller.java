@@ -40,8 +40,30 @@ public final class FearClientInstaller {
      * @param modsDir   the instance's mods directory
      * @return true if a jar is present afterwards
      */
-    public static boolean install(String mcVersion, File modsDir) {
-        if (mcVersion == null || mcVersion.isEmpty()) return false;
+    /**
+     * The Minecraft version inside a Fabric instance's version id.
+     *
+     * <p>Fabric instances name themselves fabric-loader-&lt;loader&gt;-&lt;game&gt;, which is the string the
+     * launcher already has to hand. Returns null for anything that is not Fabric - the mod is a
+     * Fabric mod and there is no point putting it into a Forge or vanilla instance, where it would
+     * simply be ignored or, worse, reported as an error.
+     */
+    public static String fabricGameVersion(String versionId) {
+        if (versionId == null) return null;
+        String prefix = "fabric-loader-";
+        if (!versionId.startsWith(prefix)) return null;
+        String rest = versionId.substring(prefix.length());
+        int dash = rest.indexOf('-');
+        if (dash < 0 || dash + 1 >= rest.length()) return null;
+        return rest.substring(dash + 1);
+    }
+
+    public static boolean install(String versionId, File modsDir) {
+        String mcVersion = fabricGameVersion(versionId);
+        if (mcVersion == null || mcVersion.isEmpty()) {
+            System.out.println("[FearClient] not a Fabric instance: " + versionId);
+            return false;
+        }
 
         File target = new File(modsDir, JAR_NAME);
         if (target.isFile() && target.length() > 1024) {
