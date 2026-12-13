@@ -183,6 +183,22 @@ public class LauncherActivity extends BaseActivity {
            stops mid-file with nothing in the log to explain it. Released in onDestroy, which runs
            whether the download finished, failed or the activity was left. */
         net.kdt.pojavlaunch.downloader.DownloadService.acquire(this);
+
+        /* FEAR: put Fear Client into the instance, for the version this instance runs.
+           Off the UI thread because it is a network fetch, and fire-and-forget because a renderer
+           that is not there yet must not delay a launch - the game starts either way and the mod
+           joins on the next one. */
+        final String fearVersion = normalizedVersionId;
+        new Thread(() -> {
+            try {
+                java.io.File mods = new java.io.File(
+                        net.kdt.pojavlaunch.Tools.DIR_GAME_NEW, "mods");
+                net.kdt.pojavlaunch.utils.FearClientInstaller.install(fearVersion, mods);
+            } catch (Throwable t) {
+                android.util.Log.w("FearClient", "install skipped: " + t);
+            }
+        }, "fear-client-install").start();
+
         new MinecraftDownloader().start(
                 this.getAssets(),
                 mcVersion,
