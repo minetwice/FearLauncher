@@ -41,8 +41,16 @@ public class InGUIEventProcessor extends TouchEventProcessor {
                    why the video settings options would not change.
                    This is also why fear_mouse.txt held nothing but its header: the only call to
                    sendTouchCoordinates on press was behind that guard. */
-                sendTouchCoordinates(motionEvent.getX(), motionEvent.getY());
+                /* FEAR: with the virtual mouse showing, the cursor stays where it is and the
+                   finger moves it relatively - a touchpad. Without it the cursor goes to the finger,
+                   which is what a direct-touch screen expects.
+
+                   Moving it on every press regardless, as an earlier attempt did, made the cursor
+                   jump under the finger every time the screen was touched, which is not how a
+                   trackpad behaves and not what a player expects from the mouse button being on. */
                 if(!touchpadDisplayed()) {
+                    sendTouchCoordinates(motionEvent.getX(), motionEvent.getY());
+
                     // disabled gestures means no scrolling possible, send gesture early
                     if (LauncherPreferences.PREF_DISABLE_GESTURES) enableMouse();
                     else setGestureStart(motionEvent);
