@@ -50,12 +50,40 @@ public final class FearClientInstaller {
      */
     public static String fabricGameVersion(String versionId) {
         if (versionId == null) return null;
+        /* A modpack instance does not always carry the fabric-loader-<loader>-<game> shape the
+           launcher builds for a plain Fabric install: some name themselves after the pack. So the
+           shape is tried first, and failing that the version is taken as the trailing token that
+           looks like a Minecraft version. */
         String prefix = "fabric-loader-";
-        if (!versionId.startsWith(prefix)) return null;
-        String rest = versionId.substring(prefix.length());
-        int dash = rest.indexOf('-');
-        if (dash < 0 || dash + 1 >= rest.length()) return null;
-        return rest.substring(dash + 1);
+        if (versionId.startsWith(prefix)) {
+            String rest = versionId.substring(prefix.length());
+            int dash = rest.indexOf('-');
+            if (dash >= 0 && dash + 1 < rest.length()) {
+                String game = rest.substring(dash + 1);
+                if (looksLikeVersion(game)) return game;
+            }
+        }
+
+        if (!versionId.toLowerCase(java.util.Locale.ROOT).contains("fabric")) return null;
+
+        String[] parts = versionId.split("[-_/]");
+        for (int i = parts.length - 1; i >= 0; i--) {
+            if (looksLikeVersion(parts[i])) return parts[i];
+        }
+        return null;
+    }
+
+    /** A trailing token shaped like 1.21.11 or 26.3. */
+    private static boolean looksLikeVersion(String s) {
+        if (s == null || s.isEmpty()) return false;
+        char c = s.charAt(0);
+        if (c < '0' || c > '9') return false;
+        if (s.indexOf('.') < 0) return false;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!Character.isDigit(ch) && ch != '.') return false;
+        }
+        return true;
     }
 
     public static boolean install(String versionId, File modsDir) {
