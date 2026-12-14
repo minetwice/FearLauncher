@@ -40,6 +40,26 @@ public final class FearClientInstaller {
      * @param modsDir   the instance's mods directory
      * @return true if a jar is present afterwards
      */
+
+    private static String readStamp(File f) {
+        try {
+            if (!f.isFile()) return null;
+            byte[] b = new byte[(int) Math.min(f.length(), 64)];
+            try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
+                int n = in.read(b);
+                return n <= 0 ? null : new String(b, 0, n, "UTF-8").trim();
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static void writeStamp(File f, String version) {
+        try (java.io.FileWriter w = new java.io.FileWriter(f, false)) {
+            w.write(version);
+        } catch (Throwable ignored) {}
+    }
+
     /**
      * The Minecraft version inside a Fabric instance's version id.
      *
@@ -93,9 +113,18 @@ public final class FearClientInstaller {
             return false;
         }
 
+        /* The jar is stamped with the version it was fetched for. If the instance has since been
+           changed to a different Minecraft version, the stamp no longer matches and the jar is
+           fetched again - otherwise a player who switches an instance from 1.21.11 to 26.3 would
+           keep a renderer built for the wrong game, which is worse than having none. */
         File target = new File(modsDir, JAR_NAME);
-        if (target.isFile() && target.length() > 1024) {
+        File stamp = new File(modsDir, JAR_NAME + ".version");
+        String have = readStamp(stamp);
+        if (target.isFile() && target.length() > 1024 && mcVersion.equals(have)) {
             return true;
+        }
+        if (target.isFile() && !mcVersion.equals(have)) {
+            System.out.println("[FearClient] version changed " + have + " -> " + mcVersion);
         }
 
         String url = BASE + mcVersion + "/" + JAR_NAME;
@@ -130,6 +159,7 @@ public final class FearClientInstaller {
                 tmp.delete();
                 return false;
             }
+            writeStamp(stamp, mcVersion);
             System.out.println("[FearClient] installed for " + mcVersion
                     + " (" + target.length() + " bytes)");
             return true;
