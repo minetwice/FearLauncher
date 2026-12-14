@@ -166,6 +166,23 @@ public class NewJREUtil {
 
         int gameRequiredVersion = versionInfo.javaVersion.majorVersion;
 
+        /* FEAR: a game that asks for Java 25 gets Java 25, or it gets nothing.
+           The auto-pick below chooses the nearest runtime it can find, and when the 25 bundle has
+           not been fetched yet that nearest is 21 - which the launcher then hands over, and the
+           game dies on UnsupportedClassVersionError with nothing pointing at the cause. Picking
+           25 outright makes the download attempt happen, and makes its failure visible. */
+        if (gameRequiredVersion >= 25) {
+            Log.i("NewJreUtil", "game requires Java " + gameRequiredVersion
+                    + ", forcing " + InternalRuntime.JRE_25.name);
+            checkInternalRuntime(assetManager, InternalRuntime.JRE_25);
+            Instance forced = Instances.loadSelectedInstance();
+            if (forced != null) {
+                forced.selectedRuntime = InternalRuntime.JRE_25.name;
+                forced.write();
+            }
+            return;
+        }
+
         Instance instance = Instances.loadSelectedInstance();
         String profileRuntime = Tools.getSelectedRuntime(instance);
         Runtime runtime = MultiRTUtils.read(profileRuntime);
