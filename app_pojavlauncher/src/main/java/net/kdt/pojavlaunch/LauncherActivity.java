@@ -196,9 +196,9 @@ public class LauncherActivity extends BaseActivity {
                    .minecraft/mods is how it ended up not loading. */
                 java.io.File instanceDir =
                         net.kdt.pojavlaunch.instances.Instances.getSelectedInstanceDir();
-                java.io.File gameDir = instanceDir != null
-                        ? new java.io.File(instanceDir, ".minecraft")
-                        : new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
+                java.io.File gameDir = net.kdt.pojavlaunch.utils.FearClientInstaller
+                        .findGameDir(instanceDir);
+                if (gameDir == null) gameDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
                 java.io.File mods = new java.io.File(gameDir, "mods");
                 net.kdt.pojavlaunch.utils.FearClientInstaller.install(fearVersion, mods);
             } catch (Throwable t) {

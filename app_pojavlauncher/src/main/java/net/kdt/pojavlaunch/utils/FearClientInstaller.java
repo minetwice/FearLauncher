@@ -41,6 +41,40 @@ public final class FearClientInstaller {
      * @return true if a jar is present afterwards
      */
 
+
+    /**
+     * The directory the game actually runs in, found rather than assumed.
+     *
+     * <p>An instance's layout is not one shape. Some keep the game at the instance root, some under
+     * a .minecraft beside it, and guessing wrong puts the mod somewhere nothing reads - which is
+     * exactly what happened twice.
+     *
+     * <p>So the candidates are checked for something only a real game directory has: a logs folder
+     * or an options.txt. Failing both, the one that exists is used, and failing that the instance
+     * root - the launcher will create the mods folder there if it has to.
+     */
+    public static File findGameDir(File instanceDir) {
+        if (instanceDir == null || !instanceDir.isDirectory()) return null;
+
+        File[] candidates = {
+                instanceDir,
+                new File(instanceDir, ".minecraft"),
+                new File(instanceDir, "minecraft")
+        };
+
+        for (File c : candidates) {
+            if (new File(c, "options.txt").isFile()) return c;
+        }
+        for (File c : candidates) {
+            if (new File(c, "logs").isDirectory()) return c;
+        }
+        for (File c : candidates) {
+            if (new File(c, "mods").isDirectory()) return c;
+        }
+        File mc = new File(instanceDir, ".minecraft");
+        return mc.isDirectory() ? mc : instanceDir;
+    }
+
     private static String readStamp(File f) {
         try {
             if (!f.isFile()) return null;
