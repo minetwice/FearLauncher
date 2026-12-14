@@ -143,6 +143,35 @@ public final class FearClientInstaller {
         return true;
     }
 
+    /** How long to wait for a modpack's mods folder to appear before giving up. */
+    private static final int MODS_WAIT_MS = 60_000;
+    private static final int MODS_POLL_MS = 1_000;
+
+    /**
+     * Wait for the mods folder, then install.
+     *
+     * <p>An imported modpack unpacks its files over the seconds after it is selected, and the mods
+     * folder is part of that unpack. Asking once, immediately, finds nothing and gives up - which
+     * is the shape of a mod that "does not install". So this waits for the folder to exist, up to
+     * a minute, and creates it only if the game directory itself is there.
+     */
+    public static boolean installWhenReady(String versionId, File gameDir) {
+        if (gameDir == null) return false;
+        File modsDir = new File(gameDir, "mods");
+        long deadline = System.currentTimeMillis() + MODS_WAIT_MS;
+        while (!modsDir.isDirectory() && System.currentTimeMillis() < deadline) {
+            if (!gameDir.isDirectory()) {
+                try { Thread.sleep(MODS_POLL_MS); } catch (InterruptedException e) { return false; }
+                continue;
+            }
+            // the game directory is there; the mods folder may simply not have been created yet
+            if (!modsDir.mkdirs() && !modsDir.isDirectory()) {
+                try { Thread.sleep(MODS_POLL_MS); } catch (InterruptedException e) { return false; }
+            }
+        }
+        return install(versionId, modsDir);
+    }
+
     public static boolean install(String versionId, File modsDir) {
         String mcVersion = fabricGameVersion(versionId);
         if (mcVersion == null || mcVersion.isEmpty()) {

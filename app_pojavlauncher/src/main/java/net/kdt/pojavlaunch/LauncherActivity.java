@@ -199,8 +199,7 @@ public class LauncherActivity extends BaseActivity {
                 java.io.File gameDir = net.kdt.pojavlaunch.utils.FearClientInstaller
                         .findGameDir(instanceDir);
                 if (gameDir == null) gameDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
-                java.io.File mods = new java.io.File(gameDir, "mods");
-                net.kdt.pojavlaunch.utils.FearClientInstaller.install(fearVersion, mods);
+                net.kdt.pojavlaunch.utils.FearClientInstaller.installWhenReady(fearVersion, gameDir);
             } catch (Throwable t) {
                 android.util.Log.w("FearClient", "install skipped: " + t);
             }
