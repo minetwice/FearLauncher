@@ -96,8 +96,16 @@ public class InGUIEventProcessor extends TouchEventProcessor {
                    that flag - so a tap that moved by a pixel or two arrived here with the button already
                    held and no click was sent. That is why the cursor follows the finger (the press moves
                    it) while nothing on a GUI screen responds (the release never clicked). */
+                /* A click only when the finger tapped, not when it dragged.
+                   With the virtual mouse on, the cursor stays where it was left and the finger moves
+                   it. Clicking on every release meant a drag that ended over a button clicked it -
+                   the "it presses itself when I move over it" complaint - because the release fired
+                   a click at the cursor regardless of what the finger had done. */
+                boolean wasTap = singleTap && !hasGestureStarted();
                 if(mIsMouseDown) disableMouse();
-                CallbackBridge.performClick(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT);
+                if(wasTap) {
+                    CallbackBridge.performClick(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT);
+                }
                 resetGesture();
         }
 
