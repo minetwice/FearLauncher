@@ -195,6 +195,19 @@ public class Instances {
      * which uses getImmutableInstanceList()
      * @return currently selected instance
      */
+    /**
+     * The directory of the instance the launcher has selected.
+     *
+     * <p>The launcher already tracks this - it is where the instance's own metadata lives, and it
+     * is how a modpack's files are found when it is imported. Exposed so callers that need to put
+     * something next to an instance's files do not have to reconstruct the path or guess.
+     *
+     * @return the instance root, or null when nothing is selected
+     */
+    public static File getSelectedInstanceDir() {
+        return selectedInstanceLocation();
+    }
+
     public static Instance loadSelectedInstance() {
         File selectedInstanceLocation = selectedInstanceLocation();
         Instance instance = read(selectedInstanceLocation, Instance.class);

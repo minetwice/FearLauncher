@@ -191,8 +191,15 @@ public class LauncherActivity extends BaseActivity {
         final String fearVersion = normalizedVersionId;
         new Thread(() -> {
             try {
-                java.io.File mods = new java.io.File(
-                        net.kdt.pojavlaunch.Tools.DIR_GAME_NEW, "mods");
+                /* The instance's own game directory, not the shared one: an instance keeps its
+                   mods under <instance>/.minecraft/mods, and putting a Fabric mod in the shared
+                   .minecraft/mods is how it ended up not loading. */
+                java.io.File instanceDir =
+                        net.kdt.pojavlaunch.instances.Instances.getSelectedInstanceDir();
+                java.io.File gameDir = instanceDir != null
+                        ? new java.io.File(instanceDir, ".minecraft")
+                        : net.kdt.pojavlaunch.Tools.DIR_GAME_NEW;
+                java.io.File mods = new java.io.File(gameDir, "mods");
                 net.kdt.pojavlaunch.utils.FearClientInstaller.install(fearVersion, mods);
             } catch (Throwable t) {
                 android.util.Log.w("FearClient", "install skipped: " + t);
