@@ -198,7 +198,7 @@ public class LauncherActivity extends BaseActivity {
                         net.kdt.pojavlaunch.instances.Instances.getSelectedInstanceDir();
                 java.io.File gameDir = instanceDir != null
                         ? new java.io.File(instanceDir, ".minecraft")
-                        : net.kdt.pojavlaunch.Tools.DIR_GAME_NEW;
+                        : new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
                 java.io.File mods = new java.io.File(gameDir, "mods");
                 net.kdt.pojavlaunch.utils.FearClientInstaller.install(fearVersion, mods);
             } catch (Throwable t) {
