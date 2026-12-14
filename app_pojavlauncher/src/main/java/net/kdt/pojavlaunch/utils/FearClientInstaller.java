@@ -71,8 +71,11 @@ public final class FearClientInstaller {
         for (File c : candidates) {
             if (new File(c, "mods").isDirectory()) return c;
         }
-        File mc = new File(instanceDir, ".minecraft");
-        return mc.isDirectory() ? mc : instanceDir;
+        /* Nothing to go on yet - a freshly imported modpack before its first launch. The launcher's
+           instances keep the game at the instance root, with mods/ and resourcepacks/ beside it,
+           so that is where a new mods folder belongs. Creating a .minecraft inside a modpack
+           folder is how the launcher ended up writing into a directory the game never looks at. */
+        return instanceDir;
     }
 
     private static String readStamp(File f) {
