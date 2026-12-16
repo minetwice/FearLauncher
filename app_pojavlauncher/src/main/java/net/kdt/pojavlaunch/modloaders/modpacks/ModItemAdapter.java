@@ -408,7 +408,20 @@ public class ModItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                                     java.util.ArrayList<Integer> recommendedIndices = new java.util.ArrayList<>();
                                     java.util.ArrayList<Integer> otherIndices = new java.util.ArrayList<>();
 
-                                    for (int i = 0; i < mModDetail.versionNames.length; i++) {
+                                    /* mModDetail is null until the detail request comes back, and a
+                                       spinner can fire onItemSelected before then - which is the
+                                       NullPointerException on versionNames this threw. Nothing to
+                                       filter yet, so nothing to do. */
+                                    if (mModDetail == null || mModDetail.versionNames == null) {
+                                        return;
+                                    }
+                                    final int versionCount = Math.min(
+                                            mModDetail.versionNames.length,
+                                            Math.min(
+                                                    mModDetail.versionUrls != null ? mModDetail.versionUrls.length : 0,
+                                                    mModDetail.versionTypes != null ? mModDetail.versionTypes.length : 0));
+
+                                    for (int i = 0; i < versionCount; i++) {
                                         String vName = mModDetail.versionNames[i] != null ? mModDetail.versionNames[i].toLowerCase() : "";
                                         String vUrl = mModDetail.versionUrls[i] != null ? mModDetail.versionUrls[i].toLowerCase() : "";
 
