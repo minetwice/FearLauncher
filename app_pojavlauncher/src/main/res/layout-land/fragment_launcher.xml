@@ -347,32 +347,42 @@
                 android:layout_weight="30"
                 android:orientation="vertical"
                 android:clipChildren="false" />
-
             <LinearLayout
-                android:id="@+id/home_controls"
+                android:id="@+id/fear_account_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:background="@drawable/fear_dock_bg"
-                android:padding="@dimen/_6sdp">
+                android:background="@drawable/fear_side_bg"
+                android:padding="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_6sdp">
 
-                <com.kdt.mcgui.mcVersionSpinner
-                    android:id="@+id/mc_version_spinner"
+                <com.kdt.mcgui.MinecraftSkinView
+                    android:id="@+id/fear_account_head"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp" />
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:layout_height="@dimen/_26sdp"
-                    android:background="@drawable/premium_glass_black_bg" />
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginStart="@dimen/_6sdp">
+                    <TextView android:id="@+id/fear_account_name" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Player"
+                        android:textColor="#FFFFFF" android:textSize="@dimen/_9ssp"
+                        android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Microsoft · Premium Java" android:textColor="#B8A0A0"
+                        android:textSize="@dimen/_6ssp" android:maxLines="1" android:ellipsize="end" />
+                </LinearLayout>
 
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="2 GB" android:textColor="#8F86B8"
-                    android:textSize="@dimen/_6ssp" android:layout_marginStart="@dimen/_6sdp" />
-                <View android:layout_width="@dimen/_50sdp" android:layout_height="3dp"
-                    android:background="@drawable/fear_bar_track" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="6 GB" android:textColor="#8F86B8"
-                    android:textSize="@dimen/_6ssp" android:layout_marginStart="@dimen/_4sdp" />
+                    android:text="Switch account" android:textColor="#FF4B6E"
+                    android:textSize="@dimen/_7ssp" android:textStyle="bold" />
             </LinearLayout>
+
+            <LinearLayout android:id="@+id/home_controls" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
         </LinearLayout>
 
         <!-- ================= RIGHT RAIL ================= -->
