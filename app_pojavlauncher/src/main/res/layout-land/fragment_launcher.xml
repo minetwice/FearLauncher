@@ -150,6 +150,15 @@
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="Downloads" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
                     android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Shaders &amp; OptiFine" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
+                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Servers" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
+                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Settings" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
+                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
             </LinearLayout>
 
             <TextView
@@ -188,12 +197,9 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:id="@+id/fear_account_card"
                 android:background="@drawable/fear_side_bg"
                 android:padding="@dimen/_7sdp">
-                <com.kdt.mcgui.MinecraftSkinView
-                    android:id="@+id/homepage_skin_body"
-                    android:layout_width="34dp"
-                    android:layout_height="34dp" />
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -287,6 +293,12 @@
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:layout_marginTop="@dimen/_6sdp">
+
+                    <com.kdt.mcgui.MinecraftSkinView
+                        android:id="@+id/homepage_skin_body"
+                        android:layout_width="@dimen/_44sdp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:layout_marginEnd="@dimen/_6sdp" />
 
                     <com.kdt.mcgui.MineButton
                         android:id="@+id/play_button"
