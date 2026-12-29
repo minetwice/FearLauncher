@@ -239,6 +239,11 @@
                     android:text="›" android:textColor="#CFC7EA" android:textSize="@dimen/_11ssp"
                     android:paddingHorizontal="@dimen/_6sdp" />
                 <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                    <com.kdt.mcgui.MinecraftSkinView
+                        android:id="@+id/homepage_skin_body"
+                        android:layout_width="@dimen/_46sdp"
+                        android:layout_height="@dimen/_56sdp" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="More ›" android:textColor="#A78BFA" android:textSize="@dimen/_7ssp" />
             </LinearLayout>
@@ -294,16 +299,10 @@
                     android:gravity="center_vertical"
                     android:layout_marginTop="@dimen/_6sdp">
 
-                    <com.kdt.mcgui.MinecraftSkinView
-                        android:id="@+id/homepage_skin_body"
-                        android:layout_width="@dimen/_44sdp"
-                        android:layout_height="@dimen/_44sdp"
-                        android:layout_marginEnd="@dimen/_6sdp" />
-
                     <com.kdt.mcgui.MineButton
                         android:id="@+id/play_button"
-                        android:layout_width="@dimen/_110sdp"
-                        android:layout_height="@dimen/_30sdp"
+                        android:layout_width="@dimen/_140sdp"
+                        android:layout_height="@dimen/_36sdp"
                         android:minWidth="0dp"
                         android:text="PLAY"
                         android:textColor="#FFFFFF"
