@@ -9,6 +9,14 @@
     android:clipToPadding="false"
     android:background="@drawable/fear_screen_bg">
 
+    <ImageView
+        android:id="@+id/fear_bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fear_bg_castle"
+        android:contentDescription="@null" />
+
     <com.kdt.mcgui.LoopingVideoBackground
         android:id="@+id/background_animation_view"
         android:layout_width="match_parent"
@@ -98,64 +106,34 @@
             android:textStyle="bold"
             android:letterSpacing="0.1" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_34sdp"
-            android:text="Player"
-            android:textColor="#E8DCDC"
-            android:textSize="@dimen/_10ssp"
-            android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:background="@drawable/fear_chip_bg"
+        <TextView android:id="@+id/fear_btn_player" android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp" android:text="PLAYER" android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp" android:textStyle="bold" android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp" android:background="@drawable/fear_chip_bg"
             android:layout_marginTop="@dimen/_7sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_34sdp"
-            android:text="Settings"
-            android:textColor="#E8DCDC"
-            android:textSize="@dimen/_10ssp"
-            android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:background="@drawable/fear_chip_bg"
+        <TextView android:id="@+id/fear_btn_account" android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp" android:text="ACCOUNT" android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp" android:textStyle="bold" android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp" android:background="@drawable/fear_chip_bg"
             android:layout_marginTop="@dimen/_7sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_34sdp"
-            android:text="Run JAR"
-            android:textColor="#E8DCDC"
-            android:textSize="@dimen/_10ssp"
-            android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:background="@drawable/fear_chip_bg"
+        <TextView android:id="@+id/fear_btn_controller" android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp" android:text="CONTROLLER" android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp" android:textStyle="bold" android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp" android:background="@drawable/fear_chip_bg"
             android:layout_marginTop="@dimen/_7sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_34sdp"
-            android:text="Account"
-            android:textColor="#E8DCDC"
-            android:textSize="@dimen/_10ssp"
-            android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:background="@drawable/fear_chip_bg"
+        <TextView android:id="@+id/fear_btn_settings" android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp" android:text="SETTINGS" android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp" android:textStyle="bold" android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp" android:background="@drawable/fear_chip_bg"
             android:layout_marginTop="@dimen/_7sdp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/_34sdp"
-            android:text="Controller"
-            android:textColor="#E8DCDC"
-            android:textSize="@dimen/_10ssp"
-            android:textStyle="bold"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:background="@drawable/fear_chip_bg"
+        <TextView android:id="@+id/fear_btn_exit" android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp" android:text="EXIT" android:textColor="#FF6B6B"
+            android:textSize="@dimen/_10ssp" android:textStyle="bold" android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp" android:background="@drawable/fear_chip_bg"
             android:layout_marginTop="@dimen/_7sdp" />
 
         <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
@@ -164,16 +142,15 @@
             android:id="@+id/fear_social_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
-                android:text="◎" android:textColor="#E8DCDC" android:gravity="center"
-                android:background="@drawable/fear_chip_bg" />
-            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
-                android:text="▶" android:textColor="#E8DCDC" android:gravity="center"
-                android:background="@drawable/fear_chip_bg" android:layout_marginStart="@dimen/_6sdp" />
-            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
-                android:text="✕" android:textColor="#E8DCDC" android:gravity="center"
-                android:background="@drawable/fear_chip_bg" android:layout_marginStart="@dimen/_6sdp" />
+            android:orientation="horizontal"
+            android:gravity="center_horizontal">
+            <TextView android:id="@+id/fear_btn_discord" android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp" android:text="◎" android:textColor="#E8DCDC"
+                android:gravity="center" android:background="@drawable/fear_chip_bg" />
+            <TextView android:id="@+id/fear_btn_telegram" android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp" android:text="✈" android:textColor="#E8DCDC"
+                android:gravity="center" android:background="@drawable/fear_chip_bg"
+                android:layout_marginStart="@dimen/_8sdp" />
         </LinearLayout>
     </LinearLayout>
 

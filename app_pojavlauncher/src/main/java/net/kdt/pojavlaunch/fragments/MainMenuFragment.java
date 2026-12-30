@@ -209,6 +209,57 @@ public class MainMenuFragment extends Fragment {
             playButton.setOnClickListener(v -> handlePlayButton());
         }
 
+        // FEAR sidebar: the six entries on the left rail
+        View sidePlayer = view.findViewById(R.id.fear_btn_player);
+        if (sidePlayer != null) sidePlayer.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            net.kdt.pojavlaunch.SoundManager.playClick();
+            if (mVersionSpinner != null) mVersionSpinner.openProfileEditor(requireActivity());
+        });
+
+        View sideAccount = view.findViewById(R.id.fear_btn_account);
+        if (sideAccount != null) sideAccount.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            net.kdt.pojavlaunch.SoundManager.playClick();
+            openAccountManager();
+        });
+
+        View sideController = view.findViewById(R.id.fear_btn_controller);
+        if (sideController != null) sideController.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            net.kdt.pojavlaunch.SoundManager.playClick();
+            startActivity(new Intent(requireContext(), CustomControlsActivity.class));
+        });
+
+        View sideSettings = view.findViewById(R.id.fear_btn_settings);
+        if (sideSettings != null) sideSettings.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            net.kdt.pojavlaunch.SoundManager.playClick();
+            openCommandDashboard();
+        });
+
+        View sideExit = view.findViewById(R.id.fear_btn_exit);
+        if (sideExit != null) sideExit.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            requireActivity().finish();
+        });
+
+        View sideDiscord = view.findViewById(R.id.fear_btn_discord);
+        if (sideDiscord != null) sideDiscord.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://discord.gg/fearlauncher")));
+            } catch (Exception ignored) {}
+        });
+
+        View sideTelegram = view.findViewById(R.id.fear_btn_telegram);
+        if (sideTelegram != null) sideTelegram.setOnClickListener(v -> {
+            v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://t.me/fearlauncher")));
+            } catch (Exception ignored) {}
+        });
+
         if (editBtnMain != null) {
             editBtnMain.setOnClickListener(v -> {
                 v.playSoundEffect(android.view.SoundEffectConstants.CLICK);
