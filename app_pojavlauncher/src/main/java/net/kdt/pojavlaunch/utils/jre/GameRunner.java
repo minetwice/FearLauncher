@@ -290,6 +290,15 @@ public class GameRunner {
         if ("aarch64".equals(System.getProperty("os.arch"))) {
             javaArgList.add("-Dos.arch=arm64");
         }
+        /* GC tuned for a game loop rather than throughput: G1 with a short pause target, parallel
+           reference processing, and explicit System.gc() ignored - a full collection triggered by a
+           mod shows up as a stutter that costs more than the memory it frees. */
+        javaArgList.add("-XX:+UseG1GC");
+        javaArgList.add("-XX:MaxGCPauseMillis=20");
+        javaArgList.add("-XX:+ParallelRefProcEnabled");
+        javaArgList.add("-XX:+DisableExplicitGC");
+        javaArgList.add("-XX:+AlwaysPreTouch");
+
         javaArgList.add("-Dorg.lwjgl.util.NoChecks=true");
         javaArgList.add("-Dminecraft.narrator=false");
 
