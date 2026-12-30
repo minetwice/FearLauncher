@@ -64,13 +64,21 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
      */
     public void switchKeyboardState(){
         InputMethodManager imm = (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
-        // Allow, regardless of whether or not a hardware keyboard is declared
-        if(hasFocus()){
+        // Ask the IME whether it is actually showing, not whether this view happens to hold focus.
+        // The view keeps focus after the keyboard is dismissed, so hasFocus() read "on" while the
+        // keyboard was closed and the toggle then hid a keyboard that was never there.
+        boolean showing = imm != null && imm.isActive(this);
+        if(showing){
             clear();
             disable();
+            if(imm != null) imm.hideSoftInputFromWindow(getWindowToken(), 0);
         }else{
             enable();
-            imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
+            // showSoftInput right after requestFocus is dropped: the window has not taken focus yet.
+            post(() -> {
+                InputMethodManager m = (InputMethodManager) getContext().getSystemService(INPUT_METHOD_SERVICE);
+                if(m != null) m.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
+            });
         }
     }
 
@@ -152,9 +160,17 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
                     mCharacterSender.sendBackspace();
                 }
 
-
-
-                mCharacterSender.sendChars(text.subSequence(start, start + lengthAfter));
+                CharSequence added = text.subSequence(start, start + lengthAfter);
+                // An enter arrives as a newline in the text; sending it as a char typed a space into
+                // the game instead of opening the chat line.
+                for(int i=0; i < added.length(); ++i){
+                    char c = added.charAt(i);
+                    if(c == '\n' || c == '\r'){
+                        mCharacterSender.sendEnter();
+                    }else{
+                        mCharacterSender.sendChars(String.valueOf(c));
+                    }
+                }
             }
         }
 
