@@ -93,6 +93,53 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- dashboard top bar: account head + name -->
+    <LinearLayout
+        android:id="@+id/fear_top_account"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/fear_side_bg"
+        android:padding="@dimen/_6sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="@dimen/_8sdp">
+
+        <com.kdt.mcgui.MinecraftSkinView
+            android:id="@+id/fear_top_head"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp" />
+
+        <TextView
+            android:id="@+id/fear_top_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Player"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_9ssp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginStart="@dimen/_6sdp" />
+    </LinearLayout>
+
+    <!-- dashboard play button, beside the character -->
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/fear_dash_play"
+        android:layout_width="@dimen/_130sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:minWidth="0dp"
+        android:text="PLAY"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/_11ssp"
+        android:textStyle="bold"
+        android:letterSpacing="0.1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/fear_left_panel"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_16sdp" />
+
     <!-- hidden bindings -->
     <LinearLayout android:id="@+id/header_layout" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <ImageButton android:id="@+id/hamburger_menu_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />

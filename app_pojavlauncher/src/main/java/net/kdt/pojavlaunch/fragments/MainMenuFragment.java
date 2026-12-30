@@ -209,6 +209,10 @@ public class MainMenuFragment extends Fragment {
             playButton.setOnClickListener(v -> handlePlayButton());
         }
 
+        // dashboard play button and the account bar at the top right
+        View dashPlay = view.findViewById(R.id.fear_dash_play);
+        if (dashPlay != null) dashPlay.setOnClickListener(v -> handlePlayButton());
+
         // FEAR sidebar: the six entries on the left rail
         View sidePlayer = view.findViewById(R.id.fear_btn_player);
         if (sidePlayer != null) sidePlayer.setOnClickListener(v -> {
