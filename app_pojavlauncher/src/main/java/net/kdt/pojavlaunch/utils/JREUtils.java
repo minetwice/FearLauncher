@@ -118,29 +118,10 @@ public class JREUtils {
                 envMap.put("ZINK_MALI_NOREUSE", "1");
                 break;
             case "holy_zink_kopper":
-                // Quasar now runs exactly the profile Mesa turnip runs. The Quasar-only tuning
-                // (lazy descriptors, glthread on, the Mali workarounds) is what made its menu and
-                // controls behave differently from Mesa's, and Mesa is the one that behaves.
-                Logger.appendToLog("[HolyZink] Initializing Zink renderer (same profile as Mesa turnip)...");
-                envMap.put("GALLIUM_DRIVER", "zink");
-                envMap.put("MESA_LOADER_DRIVER_OVERRIDE", "zink");
-                envMap.put("MESA_GLSL_VERSION_OVERRIDE", "460");
-                envMap.put("MESA_GL_VERSION_OVERRIDE", "4.6");
-                envMap.put("vblank_mode", "0");
-                envMap.put("MESA_GLSL_CACHE_DISABLE", "false");
-                envMap.put("FEAR_RENDERER", renderer);
-                if (!GLInfoUtils.getGlInfo().isAdreno()) {
-                    envMap.put("ZINK_DEBUG", "noreorder,sync");
-                    envMap.put("GALLIUM_THREAD", "0");
-                    envMap.put("mesa_glthread", "false");
-                } else {
-                    envMap.put("mesa_glthread", "false");
-                }
-                break;
             case "turnip_zink":
             case "vulkan_zink":
-            default:
-                Logger.appendToLog("[TurnipZink] Initializing Zink renderer (OSMesa + Mesa Zink)...");
+            default: {
+                Logger.appendToLog("[Zink] Initializing Zink renderer (OSMesa + Mesa Zink)...");
                 envMap.put("GALLIUM_DRIVER", "zink");
                 envMap.put("MESA_LOADER_DRIVER_OVERRIDE", "zink");
                 envMap.put("MESA_GLSL_VERSION_OVERRIDE", "460");
@@ -148,14 +129,49 @@ public class JREUtils {
                 envMap.put("vblank_mode", "0");
                 envMap.put("MESA_GLSL_CACHE_DISABLE", "false");
                 envMap.put("FEAR_RENDERER", renderer != null ? renderer : "turnip_zink");
-                if (!GLInfoUtils.getGlInfo().isAdreno()) {
+
+                /* One profile, chosen from the GPU this device actually has.
+                 *
+                 * The launcher shipped two: a tuned Quasar one and a plain Mesa one. Quasar's menu
+                 * and controls misbehaved where Mesa's did not, so both now run the same code and
+                 * the only difference left is what the hardware needs:
+                 *
+                 *   Adreno  - no Mali workarounds at all.
+                 *   Mali    - the workarounds that stop Zink crashing on Mali (bindless, coherent
+                 *             memory, the compute upload path) plus sync ordering.
+                 *   other   - the conservative set, which is what the plain Mesa profile always was.
+                 */
+                GLInfoUtils.GLInfo gl = GLInfoUtils.getGlInfo();
+                boolean mali = gl.isArm();
+                boolean adreno = gl.isAdreno();
+                Logger.appendToLog("[Zink] GPU: " + gl.vendor + " / " + gl.renderer
+                        + " -> " + (mali ? "Mali" : adreno ? "Adreno" : "generic") + " profile");
+
+                if (mali) {
+                    envMap.put("ZINK_DEBUG", "noreorder,sync");
+                    envMap.put("GALLIUM_THREAD", "0");
+                    envMap.put("mesa_glthread", "false");
+                    envMap.put("MESA_NO_ERROR", "1");
+                    envMap.put("ZINK_MALI_NOBINDLESS", "1");
+                    envMap.put("ZINK_MALI_NOCOHERENT", "1");
+                    envMap.put("ZINK_MALI_NOCOMPUTEUPLOAD", "1");
+                    envMap.put("ZINK_MALI_NOREUSE", "1");
+                } else if (adreno) {
                     envMap.put("ZINK_DEBUG", "noreorder,sync");
                     envMap.put("GALLIUM_THREAD", "0");
                     envMap.put("mesa_glthread", "false");
                 } else {
+                    envMap.put("ZINK_DEBUG", "noreorder,sync");
+                    envMap.put("GALLIUM_THREAD", "0");
                     envMap.put("mesa_glthread", "false");
+                    envMap.put("MESA_NO_ERROR", "1");
+                    envMap.put("ZINK_MALI_NOBINDLESS", "1");
+                    envMap.put("ZINK_MALI_NOCOHERENT", "1");
+                    envMap.put("ZINK_MALI_NOCOMPUTEUPLOAD", "1");
+                    envMap.put("ZINK_MALI_NOREUSE", "1");
                 }
                 break;
+            }
         }
     }
 
