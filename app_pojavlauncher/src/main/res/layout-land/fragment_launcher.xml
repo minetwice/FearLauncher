@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FEAR LAUNCHER — glass dashboard: left rail, centre hero + instances + dock, right rail -->
+<!-- FEAR LAUNCHER — left menu rail, character on the right -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,491 +14,195 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <View
-        android:id="@+id/bg_scrim"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#99000000" />
+    <View android:id="@+id/bg_scrim" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:background="#99000000" />
 
-    <View
-        android:id="@+id/color_wash"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#00FF2B3A" />
+    <View android:id="@+id/color_wash" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:background="#00FF2B3A" />
 
-    <!-- ============ THE FLOATING FRAME ============ -->
-    <LinearLayout
-        android:id="@+id/fear_frame"
+    <!-- character on the right, full height -->
+    <com.kdt.mcgui.MinecraftSkinView
+        android:id="@+id/homepage_skin_body"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:orientation="horizontal"
-        android:background="@drawable/fear_glass_frame"
-        android:clipChildren="false"
-        android:weightSum="100"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@id/fear_left_panel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_margin="@dimen/_10sdp">
+        android:layout_marginEnd="@dimen/_30sdp" />
 
-        <!-- ================= LEFT RAIL ================= -->
+    <!-- LEFT PANEL -->
+    <LinearLayout
+        android:id="@+id/fear_left_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:background="@drawable/fear_side_bg"
+        android:padding="@dimen/_12sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintWidth_percent="0.32">
+
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="20"
-            android:orientation="vertical"
-            android:padding="@dimen/_10sdp">
+            android:id="@+id/header_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/_12sdp">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="@dimen/_6sdp">
-                <View android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/fear_dot_red" />
-                <View android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/fear_dot_amber" android:layout_marginStart="5dp" />
-                <View android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/fear_dot_green" android:layout_marginStart="5dp" />
-            </LinearLayout>
+            <ImageButton
+                android:id="@+id/hamburger_menu_icon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_menu_orange"
+                android:scaleType="fitCenter"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@null" />
 
-            <LinearLayout
-                android:id="@+id/header_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="@dimen/_8sdp">
-
-                <ImageButton
-                    android:id="@+id/hamburger_menu_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_menu_orange"
-                    android:scaleType="fitCenter"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@null" />
-
-                <FrameLayout
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/premium_glass_black_bg"
-                    android:padding="4dp">
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="@drawable/ic_app_logo"
-                        android:contentDescription="@null" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Minecraft Java"
-                    android:textColor="#FFFFFF"
-                    android:textSize="@dimen/_11ssp"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:layout_marginStart="6dp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@drawable/fear_chip_bg"
-                android:paddingHorizontal="@dimen/_8sdp"
-                android:paddingVertical="@dimen/_6sdp"
-                android:layout_marginBottom="@dimen/_8sdp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Search instances, mods…" android:textColor="#8F86B8"
-                    android:textSize="@dimen/_7ssp" android:maxLines="1" android:ellipsize="end" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="MENU"
-                android:textColor="#8F86B8"
-                android:textSize="@dimen/_6ssp"
-                android:textStyle="bold"
-                android:letterSpacing="0.16"
-                android:layout_marginBottom="@dimen/_4sdp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Home" android:textColor="#FFFFFF" android:textSize="@dimen/_9ssp"
-                    android:textStyle="bold" android:background="@drawable/fear_active_row_bg"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Instances" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Mods &amp; Modpacks" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Resource Packs" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Console  ·  LIVE" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Downloads" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Shaders &amp; OptiFine" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Servers" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Settings" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LIBRARY"
-                android:textColor="#8F86B8"
-                android:textSize="@dimen/_6ssp"
-                android:textStyle="bold"
-                android:letterSpacing="0.16"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_4sdp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Versions" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Saves" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Accounts" android:textColor="#B8B0D8" android:textSize="@dimen/_9ssp"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_6sdp" />
-            </LinearLayout>
-
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:id="@+id/fear_account_card"
-                android:background="@drawable/fear_side_bg"
-                android:padding="@dimen/_7sdp">
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/_6sdp">
-                    <TextView android:id="@+id/fear_profile_name" android:layout_width="match_parent"
-                        android:layout_height="wrap_content" android:text="Player"
-                        android:textColor="#FFFFFF" android:textSize="@dimen/_8ssp"
-                        android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Premium Java Account" android:textColor="#8F86B8"
-                        android:textSize="@dimen/_6ssp" android:maxLines="1" android:ellipsize="end" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ================= CENTRE PANEL ================= -->
-        <LinearLayout
-            android:id="@+id/landscape_dashboard"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="55"
-            android:orientation="vertical"
-            android:padding="@dimen/_10sdp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="@dimen/_4sdp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="‹" android:textColor="#CFC7EA" android:textSize="@dimen/_11ssp"
-                    android:paddingHorizontal="@dimen/_6sdp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="›" android:textColor="#CFC7EA" android:textSize="@dimen/_11ssp"
-                    android:paddingHorizontal="@dimen/_6sdp" />
-                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-
-                    <com.kdt.mcgui.MinecraftSkinView
-                        android:id="@+id/homepage_skin_body"
-                        android:layout_width="@dimen/_46sdp"
-                        android:layout_height="@dimen/_56sdp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="More ›" android:textColor="#A78BFA" android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Welcome back, ready to play?"
-                android:textColor="#B8B0D8" android:textSize="@dimen/_8ssp" />
-
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Trending &amp; Quick Launch"
-                android:textColor="#FFFFFF" android:textSize="@dimen/_15ssp"
-                android:textStyle="bold" android:layout_marginBottom="@dimen/_6sdp" />
-
-            <!-- HERO -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="42"
-                android:orientation="vertical"
-                android:background="@drawable/fear_hero_bg"
-                android:padding="@dimen/_10sdp"
-                android:gravity="bottom">
-
-                <LinearLayout
+            <FrameLayout
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/premium_glass_black_bg"
+                android:padding="5dp">
+                <ImageView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Version 1.21 · Fabric" android:textColor="#FFFFFF"
-                        android:textSize="@dimen/_7ssp" android:textStyle="bold"
-                        android:background="@drawable/fear_chip_bg"
-                        android:paddingHorizontal="@dimen/_6sdp" android:paddingVertical="2dp" />
-                    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="▲ 98,029" android:textColor="#FFFFFF"
-                        android:textSize="@dimen/_8ssp" android:textStyle="bold" />
-                </LinearLayout>
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_app_logo"
+                    android:contentDescription="@null" />
+            </FrameLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Top All Over\nThe World"
-                    android:textColor="#FFFFFF"
-                    android:textSize="@dimen/_18ssp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="@dimen/_4sdp" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginTop="@dimen/_6sdp">
-
-                    <com.kdt.mcgui.MineButton
-                        android:id="@+id/play_button"
-                        android:layout_width="@dimen/_140sdp"
-                        android:layout_height="@dimen/_36sdp"
-                        android:minWidth="0dp"
-                        android:text="PLAY"
-                        android:textColor="#FFFFFF"
-                        android:textSize="@dimen/_10ssp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1" />
-
-                    <com.kdt.mcgui.MineButton
-                        android:id="@+id/fear_hero_configure"
-                        android:layout_width="@dimen/_90sdp"
-                        android:layout_height="@dimen/_30sdp"
-                        android:minWidth="0dp"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:text="Configure"
-                        android:textColor="#FFFFFF"
-                        android:textSize="@dimen/_9ssp"
-                        android:background="@drawable/fear_chip_bg" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_4sdp">
-                <TextView android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="wrap_content" android:text="Instances &amp; Versions"
-                    android:textColor="#FFFFFF" android:textSize="@dimen/_11ssp"
-                    android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Show all" android:textColor="#A78BFA"
-                    android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/homepage_instance_carousel"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="30"
-                android:orientation="vertical"
-                android:clipChildren="false" />
-            <LinearLayout
-                android:id="@+id/fear_account_bar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@drawable/fear_side_bg"
-                android:padding="@dimen/_7sdp"
-                android:layout_marginTop="@dimen/_6sdp">
-
-                <com.kdt.mcgui.MinecraftSkinView
-                    android:id="@+id/fear_account_head"
-                    android:layout_width="@dimen/_30sdp"
-                    android:layout_height="@dimen/_30sdp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="@dimen/_6sdp">
-                    <TextView android:id="@+id/fear_account_name" android:layout_width="match_parent"
-                        android:layout_height="wrap_content" android:text="Player"
-                        android:textColor="#FFFFFF" android:textSize="@dimen/_9ssp"
-                        android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:text="Microsoft · Premium Java" android:textColor="#B8A0A0"
-                        android:textSize="@dimen/_6ssp" android:maxLines="1" android:ellipsize="end" />
-                </LinearLayout>
-
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Switch account" android:textColor="#FF4B6E"
-                    android:textSize="@dimen/_7ssp" android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout android:id="@+id/home_controls" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                android:text="FEAR LAUNCHER"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginStart="8dp" />
         </LinearLayout>
 
-        <!-- ================= RIGHT RAIL ================= -->
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/play_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_42sdp"
+            android:minWidth="0dp"
+            android:text="PLAY"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:text="Player"
+            android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/fear_chip_bg"
+            android:layout_marginTop="@dimen/_7sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:text="Settings"
+            android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/fear_chip_bg"
+            android:layout_marginTop="@dimen/_7sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:text="Run JAR"
+            android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/fear_chip_bg"
+            android:layout_marginTop="@dimen/_7sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:text="Account"
+            android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/fear_chip_bg"
+            android:layout_marginTop="@dimen/_7sdp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_34sdp"
+            android:text="Controller"
+            android:textColor="#E8DCDC"
+            android:textSize="@dimen/_10ssp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:background="@drawable/fear_chip_bg"
+            android:layout_marginTop="@dimen/_7sdp" />
+
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="25"
-            android:orientation="vertical"
-            android:padding="@dimen/_10sdp">
-
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Tags" android:textColor="#FFFFFF"
-                android:textSize="@dimen/_11ssp" android:textStyle="bold"
-                android:layout_marginBottom="@dimen/_5sdp" />
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:layout_marginBottom="@dimen/_4sdp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="⚡ OptiFine / PvP" android:textColor="#E6E0FF"
-                    android:textSize="@dimen/_7ssp" android:background="@drawable/fear_chip_bg"
-                    android:paddingHorizontal="@dimen/_6sdp" android:paddingVertical="3dp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Fabric / Perf" android:textColor="#E6E0FF"
-                    android:textSize="@dimen/_7ssp" android:background="@drawable/fear_chip_bg"
-                    android:paddingHorizontal="@dimen/_6sdp" android:paddingVertical="3dp"
-                    android:layout_marginStart="@dimen/_4sdp" />
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:layout_marginBottom="@dimen/_8sdp">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🎷 Forge / Modded" android:textColor="#E6E0FF"
-                    android:textSize="@dimen/_7ssp" android:background="@drawable/fear_chip_bg"
-                    android:paddingHorizontal="@dimen/_6sdp" android:paddingVertical="3dp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="🔥 Adventure" android:textColor="#E6E0FF"
-                    android:textSize="@dimen/_7ssp" android:background="@drawable/fear_chip_bg"
-                    android:paddingHorizontal="@dimen/_6sdp" android:paddingVertical="3dp"
-                    android:layout_marginStart="@dimen/_4sdp" />
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical"
-                android:layout_marginBottom="@dimen/_4sdp">
-                <TextView android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="wrap_content" android:text="Played"
-                    android:textColor="#FFFFFF" android:textSize="@dimen/_11ssp"
-                    android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="See all" android:textColor="#A78BFA"
-                    android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingVertical="@dimen/_4sdp">
-                    <View android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp"
-                        android:background="@drawable/fear_active_row_bg" />
-                    <TextView android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:text="Blank Space"
-                        android:textColor="#FFFFFF" android:textSize="@dimen/_8ssp"
-                        android:layout_marginStart="@dimen/_6sdp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="4 min ago" android:textColor="#6F6795"
-                        android:textSize="@dimen/_6ssp" />
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingVertical="@dimen/_4sdp">
-                    <View android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp"
-                        android:background="@drawable/fear_active_row_bg" />
-                    <TextView android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:text="Side Effects"
-                        android:textColor="#FFFFFF" android:textSize="@dimen/_8ssp"
-                        android:layout_marginStart="@dimen/_6sdp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="2 hr ago" android:textColor="#6F6795"
-                        android:textSize="@dimen/_6ssp" />
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="horizontal" android:gravity="center_vertical"
-                    android:paddingVertical="@dimen/_4sdp">
-                    <View android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp"
-                        android:background="@drawable/fear_active_row_bg" />
-                    <TextView android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:text="No One Like You"
-                        android:textColor="#FFFFFF" android:textSize="@dimen/_8ssp"
-                        android:layout_marginStart="@dimen/_6sdp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="2 hr ago" android:textColor="#6F6795"
-                        android:textSize="@dimen/_6ssp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <Space android:layout_width="match_parent" android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/fear_side_bg"
-                android:padding="@dimen/_6sdp">
-                <View android:layout_width="match_parent" android:layout_height="@dimen/_60sdp"
-                    android:background="@drawable/fear_hero_bg" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Featured Modpack" android:textColor="#FFFFFF"
-                    android:textSize="@dimen/_8ssp" android:textStyle="bold"
-                    android:layout_marginTop="@dimen/_4sdp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:text="Sylad Saint" android:textColor="#8F86B8"
-                    android:textSize="@dimen/_6ssp" />
-            </LinearLayout>
+            android:id="@+id/fear_social_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
+                android:text="◎" android:textColor="#E8DCDC" android:gravity="center"
+                android:background="@drawable/fear_chip_bg" />
+            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
+                android:text="▶" android:textColor="#E8DCDC" android:gravity="center"
+                android:background="@drawable/fear_chip_bg" android:layout_marginStart="@dimen/_6sdp" />
+            <TextView android:layout_width="@dimen/_30sdp" android:layout_height="@dimen/_30sdp"
+                android:text="✕" android:textColor="#E8DCDC" android:gravity="center"
+                android:background="@drawable/fear_chip_bg" android:layout_marginStart="@dimen/_6sdp" />
         </LinearLayout>
     </LinearLayout>
+
+    <!-- hidden bindings -->
+    <LinearLayout android:id="@+id/landscape_dashboard" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <LinearLayout android:id="@+id/home_controls" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <com.kdt.mcgui.mcVersionSpinner android:id="@+id/mc_version_spinner" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <LinearLayout android:id="@+id/homepage_instance_carousel" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/version_text_display" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/card_runtime_info" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/card_loader_info" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/account_name_display" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/homepage_chat_bubble" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/settings_button_main" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/edit_profile_button_main" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/social_discord_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/social_youtube_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/header_notification_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <FrameLayout android:id="@+id/header_avatar_card" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <ImageButton android:id="@+id/header_account_hub_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/account_name" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/account_type_label" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/version_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/account_section" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/edit_profile_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/tab_home" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/tab_installations" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/tab_skin" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/tab_settings_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 
     <ImageButton
         android:id="@+id/ui_toggle_btn"
@@ -528,30 +232,6 @@
         android:background="@drawable/fear_tray_row_bg"
         android:visibility="gone" />
 
-    <!-- hidden bindings the fragment still expects -->
-    <TextView android:id="@+id/version_text_display" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/card_runtime_info" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/card_loader_info" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/account_name_display" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/homepage_chat_bubble" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/settings_button_main" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/edit_profile_button_main" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/social_discord_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/social_youtube_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/header_notification_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <FrameLayout android:id="@+id/header_avatar_card" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <ImageButton android:id="@+id/header_account_hub_btn" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/account_name" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/account_type_label" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <TextView android:id="@+id/version_text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/account_section" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/edit_profile_button" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/tab_home" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/tab_installations" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/tab_skin" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-    <View android:id="@+id/tab_settings_icon" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-
-    <!-- SIDE TRAY (kept, hidden) -->
     <FrameLayout
         android:id="@+id/settings_tray"
         android:layout_width="252dp"
@@ -560,9 +240,6 @@
         android:background="@null"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:layout_marginStart="@dimen/_8sdp"
-        android:layout_marginTop="@dimen/_6sdp"
-        android:layout_marginBottom="@dimen/_8sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -572,7 +249,6 @@
             android:layout_height="match_parent"
             android:fillViewport="true"
             android:scrollbars="none">
-
             <LinearLayout
                 android:id="@+id/tray_container"
                 android:layout_width="match_parent"
@@ -580,7 +256,6 @@
                 android:orientation="vertical"
                 android:background="@drawable/fear_tray_bg"
                 android:padding="@dimen/_6sdp">
-
                 <TextView android:id="@+id/tray_installations_btn" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:text="Installations"
                     android:textColor="#FFFFFF" android:textSize="@dimen/_9ssp"
