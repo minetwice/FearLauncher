@@ -320,6 +320,24 @@ public class GameRunner {
         javaArgList.add("-Dorg.lwjgl.util.NoChecks=true");
         javaArgList.add("-Dminecraft.narrator=false");
 
+        /* Shenandoah and G1 cannot both be selected - the JVM refuses to start with "Multiple
+           garbage collectors selected". JavaRunner adds the G1 set further up, so when Shenandoah
+           is in the list the G1 entries come back out. */
+        if (javaArgList.contains("-XX:+UseShenandoahGC")) {
+            java.util.Iterator<String> it = javaArgList.iterator();
+            while (it.hasNext()) {
+                String a = it.next();
+                if (a.equals("-XX:+UseG1GC")
+                        || a.startsWith("-XX:MaxGCPauseMillis")
+                        || a.startsWith("-XX:InitiatingHeapOccupancyPercent")
+                        || a.startsWith("-XX:G1ReservePercent")
+                        || a.startsWith("-XX:G1NewSizePercent")
+                        || a.startsWith("-XX:G1HeapRegionSize")) {
+                    it.remove();
+                }
+            }
+        }
+
         activity.runOnUiThread(() -> Toast.makeText(activity, activity.getString(R.string.autoram_info_msg,LauncherPreferences.PREF_RAM_ALLOCATION), Toast.LENGTH_SHORT).show());
         Log.i("GameRunner", "Running with "+ launchArgs.toString());
 
