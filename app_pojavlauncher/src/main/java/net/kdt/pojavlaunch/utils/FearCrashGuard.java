@@ -135,6 +135,13 @@ public final class FearCrashGuard {
             }
             report.detail = d.toString();
         }
+
+        /* A crash inside the vendor GL driver is the one a different renderer can avoid, so it
+           leaves the flag LauncherPreferences reads on the next start to move down the chain. */
+        if (report.vendorDriverCrash) {
+            PreferenceManager.getDefaultSharedPreferences(context).edit()
+                    .putBoolean("fear_renderer_failed", true).apply();
+        }
         return report;
     }
 
