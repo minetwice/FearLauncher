@@ -293,6 +293,15 @@ public class GameRunner {
         /* GC tuned for a game loop rather than throughput: G1 with a short pause target, parallel
            reference processing, and explicit System.gc() ignored - a full collection triggered by a
            mod shows up as a stutter that costs more than the memory it frees. */
+        /* Shenandoah when the runtime has it: a much shorter pause than G1 on a small heap, which
+           is what the stutter in a busy chunk is. Only asked for after reading the library, because
+           a JVM without it refuses to start rather than ignoring the flag. */
+        boolean shenandoah = net.kdt.pojavlaunch.utils.FearGcProbe
+                .supportsShenandoah(runtime.name);
+        if (shenandoah) {
+            javaArgList.add("-XX:+UseShenandoahGC");
+            javaArgList.add("-XX:+UseStringDeduplication");
+        } else {
         javaArgList.add("-XX:+UseG1GC");
         javaArgList.add("-XX:MaxGCPauseMillis=20");
         javaArgList.add("-XX:+ParallelRefProcEnabled");
@@ -306,6 +315,7 @@ public class GameRunner {
         /* Minecraft reports the CPU as "Nx null" on some big.LITTLE phones and then sizes its own
            thread pools from a wrong core count. State the real one. */
         javaArgList.add("-XX:ActiveProcessorCount=" + java.lang.Runtime.getRuntime().availableProcessors());
+        }
 
         javaArgList.add("-Dorg.lwjgl.util.NoChecks=true");
         javaArgList.add("-Dminecraft.narrator=false");
