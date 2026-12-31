@@ -189,21 +189,9 @@ public class LauncherActivity extends BaseActivity {
            that is not there yet must not delay a launch - the game starts either way and the mod
            joins on the next one. */
         final String fearVersion = normalizedVersionId;
-        new Thread(() -> {
-            try {
-                /* The instance's own game directory, not the shared one: an instance keeps its
-                   mods under <instance>/.minecraft/mods, and putting a Fabric mod in the shared
-                   .minecraft/mods is how it ended up not loading. */
-                java.io.File instanceDir =
-                        net.kdt.pojavlaunch.instances.Instances.getSelectedInstanceDir();
-                java.io.File gameDir = net.kdt.pojavlaunch.utils.FearClientInstaller
-                        .findGameDir(instanceDir);
-                if (gameDir == null) gameDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
-                net.kdt.pojavlaunch.utils.FearClientInstaller.installWhenReady(fearVersion, gameDir);
-            } catch (Throwable t) {
-                android.util.Log.w("FearClient", "install skipped: " + t);
-            }
-        }, "fear-client-install").start();
+        /* Asked before anything is downloaded: the mod is a network fetch that puts a file in the
+           instance, and it is not something to do behind the player's back. */
+        askAndInstallFearClient(fearVersion);
 
         new MinecraftDownloader().start(
                 this.getAssets(),
@@ -652,4 +640,43 @@ public class LauncherActivity extends BaseActivity {
             });
         }
     }
+
+    /** Asks first, then installs Fear Client for this instance. */
+    private void askAndInstallFearClient(final String fearVersion) {
+        android.content.SharedPreferences p =
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        if (p.getBoolean("fear_client_dont_ask", false)) {
+            startFearClientInstall(fearVersion);
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Fear Client mod")
+                .setMessage("Fear Client download karke is instance me daalein?")
+                .setPositiveButton("Download", (d, w) -> startFearClientInstall(fearVersion))
+                .setNegativeButton("Cancel", (d, w) -> {})
+                .setNeutralButton("Never ask again", (d, w) -> {
+                    p.edit().putBoolean("fear_client_dont_ask", true).apply();
+                    startFearClientInstall(fearVersion);
+                })
+                .show();
+    }
+
+    private void startFearClientInstall(final String fearVersion) {
+        new Thread(() -> {
+            try {
+                /* The instance's own game directory, not the shared one: an instance keeps its
+                   mods under <instance>/.minecraft/mods, and putting a Fabric mod in the shared
+                   .minecraft/mods is how it ended up not loading. */
+                java.io.File instanceDir =
+                        net.kdt.pojavlaunch.instances.Instances.getSelectedInstanceDir();
+                java.io.File gameDir = net.kdt.pojavlaunch.utils.FearClientInstaller
+                        .findGameDir(instanceDir);
+                if (gameDir == null) gameDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
+                net.kdt.pojavlaunch.utils.FearClientInstaller.installWhenReady(fearVersion, gameDir);
+            } catch (Throwable t) {
+                android.util.Log.w("FearClient", "install skipped: " + t);
+            }
+        }, "fear-client-install").start();
+    }
+
 }
