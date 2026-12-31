@@ -191,6 +191,23 @@ public class LauncherActivity extends BaseActivity {
         final String fearVersion = normalizedVersionId;
         /* Asked before anything is downloaded: the mod is a network fetch that puts a file in the
            instance, and it is not something to do behind the player's back. */
+        /* BBS video export needs the FFmpeg plugin app; say so once, with a way to get it. */
+        try {
+            if (!net.kdt.pojavlaunch.utils.FfmpegSetup.isInstalled(this)
+                    && !android.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                            .getBoolean("fear_ffmpeg_hint_shown", false)) {
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this).edit()
+                        .putBoolean("fear_ffmpeg_hint_shown", true).apply();
+                new AlertDialog.Builder(this)
+                        .setTitle("FFmpeg plugin")
+                        .setMessage("BBS video export ke liye FFmpeg plugin APK chahiye. Download karein?")
+                        .setPositiveButton("Download", (d, w) ->
+                                net.kdt.pojavlaunch.utils.FfmpegSetup.openDownload(this))
+                        .setNegativeButton("Later", (d, w) -> {})
+                        .show();
+            }
+        } catch (Throwable ignored) {}
+
         askAndInstallFearClient(fearVersion);
 
         new MinecraftDownloader().start(
