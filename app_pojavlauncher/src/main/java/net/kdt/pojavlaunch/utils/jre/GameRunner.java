@@ -298,6 +298,14 @@ public class GameRunner {
         javaArgList.add("-XX:+ParallelRefProcEnabled");
         javaArgList.add("-XX:+DisableExplicitGC");
         javaArgList.add("-XX:+AlwaysPreTouch");
+        javaArgList.add("-XX:+UnlockExperimentalVMOptions");
+        javaArgList.add("-XX:G1NewSizePercent=20");
+        javaArgList.add("-XX:G1ReservePercent=20");
+        javaArgList.add("-XX:G1HeapRegionSize=32M");
+        javaArgList.add("-XX:+UseStringDeduplication");
+        /* Minecraft reports the CPU as "Nx null" on some big.LITTLE phones and then sizes its own
+           thread pools from a wrong core count. State the real one. */
+        javaArgList.add("-XX:ActiveProcessorCount=" + Runtime.getRuntime().availableProcessors());
 
         javaArgList.add("-Dorg.lwjgl.util.NoChecks=true");
         javaArgList.add("-Dminecraft.narrator=false");

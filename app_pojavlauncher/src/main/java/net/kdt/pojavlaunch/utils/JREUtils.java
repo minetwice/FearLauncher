@@ -141,6 +141,13 @@ public class JREUtils {
                  *             memory, the compute upload path) plus sync ordering.
                  *   other   - the conservative set, which is what the plain Mesa profile always was.
                  */
+                /* Shader cache: never disabled, and large enough that a shader-heavy pack stops
+                 * recompiling on every launch. 512 MB is the value Winlator's tested defaults use;
+                 * 1 GB costs only storage and pays off on packs with many shaders. */
+                envMap.put("MESA_SHADER_CACHE_DISABLE", "false");
+                envMap.put("MESA_SHADER_CACHE_MAX_SIZE", "1G");
+                envMap.put("ZINK_DESCRIPTORS", "lazy");
+
                 GLInfoUtils.GLInfo gl = GLInfoUtils.getGlInfo();
                 boolean mali = gl.isArm();
                 boolean adreno = gl.isAdreno();
@@ -160,6 +167,8 @@ public class JREUtils {
                     envMap.put("ZINK_DEBUG", "noreorder,sync");
                     envMap.put("GALLIUM_THREAD", "0");
                     envMap.put("mesa_glthread", "false");
+                    // sysmem keeps buffers out of GTT migration on Adreno; inert elsewhere.
+                    envMap.put("TU_DEBUG", "noconform,sysmem");
                 } else {
                     envMap.put("ZINK_DEBUG", "noreorder,sync");
                     envMap.put("GALLIUM_THREAD", "0");
