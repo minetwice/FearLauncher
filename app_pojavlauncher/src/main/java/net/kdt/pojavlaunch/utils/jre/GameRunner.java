@@ -296,8 +296,10 @@ public class GameRunner {
         /* Shenandoah when the runtime has it: a much shorter pause than G1 on a small heap, which
            is what the stutter in a busy chunk is. Only asked for after reading the library, because
            a JVM without it refuses to start rather than ignoring the flag. */
-        boolean shenandoah = net.kdt.pojavlaunch.utils.FearGcProbe
-                .supportsShenandoah(runtime.name);
+        /* Off: Shenandoah's pauses are short but it pays for them with more work per collection,
+           and on a phone-sized heap that showed up as a lower, choppier frame rate than G1. G1 is
+           the collector the launcher shipped and the one the tuning below is written for. */
+        boolean shenandoah = false;
         if (shenandoah) {
             javaArgList.add("-XX:+UseShenandoahGC");
             javaArgList.add("-XX:+UseStringDeduplication");
