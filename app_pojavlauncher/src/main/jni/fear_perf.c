@@ -28,6 +28,7 @@
 #include <errno.h>
 #include <linux/limits.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 #include <android/log.h>
 
 #define LOG_TAG "FearPerf"
@@ -101,6 +102,15 @@ static int fear_pin_tid(int tid) {
     return sched_setaffinity(tid, sizeof(set), &set) == 0;
 }
 
+/* Ask the kernel to run this thread ahead of ordinary work. On Android an app can
+ * only lower its own nice value within a small range without CAP_SYS_NICE, so this
+ * is best-effort: the call may fail and the game carries on either way. */
+static int fear_boost_tid(int tid) {
+    errno = 0;
+    int r = setpriority(PRIO_PROCESS, (id_t)tid, -10);
+    return r == 0;
+}
+
 // Threads worth pinning. /proc/<tid>/comm is truncated to 15 chars.
 static int fear_name_is_hot(const char *name) {
     static const char *hot[] = {
@@ -140,7 +150,9 @@ static int fear_pin_hot_threads(void) {
 
         if (fear_name_is_hot(comm) && fear_pin_tid(tid)) {
             pinned++;
-            LOGI("pinned tid %d (%s) -> %d performance cores", tid, comm, g_perf_count);
+            int boosted = fear_boost_tid(tid);
+            LOGI("pinned tid %d (%s) -> %d performance cores%s", tid, comm, g_perf_count,
+                 boosted ? ", priority boosted" : "");
         }
     }
     closedir(d);
