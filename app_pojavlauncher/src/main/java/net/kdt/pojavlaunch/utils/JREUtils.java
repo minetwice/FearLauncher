@@ -91,10 +91,29 @@ public class JREUtils {
         envMap.put("LIBGL_GLES", angle.resolveAbsolutePath(angleLibs[1]));
     }
 
+    /**
+     * Points the game at FFmpeg, which is what Blockbuster (BBS) shells out to when it exports a
+     * video. The launcher does not ship a binary: FFmpeg for Android is a separate plugin app, and
+     * its library is the only one that will run here.
+     *
+     * <p>Two names are accepted - our own and the upstream Pojav plugin - and both the explicit
+     * path and PATH are set, because BBS looks for a plain "ffmpeg" on PATH while other tools read
+     * the variable.
+     */
     public static void setupFfmpegEnv(Context ctx, Map<String, String> envMap) {
         LibraryPlugin ffmpeg = LibraryPlugin.discoverPlugin(ctx, LibraryPlugin.ID_FFMPEG_PLUGIN);
-        if(ffmpeg == null) return;
-        envMap.put("FEAR_FFMPEG_PATH", ffmpeg.resolveAbsolutePath("libffmpeg.so"));
+        if (ffmpeg == null)
+            ffmpeg = LibraryPlugin.discoverPlugin(ctx, LibraryPlugin.ID_FFMPEG_PLUGIN_UPSTREAM);
+        if (ffmpeg == null) {
+            Logger.appendToLog("[FFmpeg] no FFmpeg plugin installed - BBS video export will not work");
+            return;
+        }
+        String lib = ffmpeg.resolveAbsolutePath("libffmpeg.so");
+        envMap.put("FEAR_FFMPEG_PATH", lib);
+        String dir = new java.io.File(lib).getParent();
+        String path = envMap.get("PATH");
+        envMap.put("PATH", (path == null || path.isEmpty()) ? dir : dir + ":" + path);
+        Logger.appendToLog("[FFmpeg] using " + lib);
     }
 
     public static void setupRendererEnv(Map<String, String> envMap, String renderer) {
