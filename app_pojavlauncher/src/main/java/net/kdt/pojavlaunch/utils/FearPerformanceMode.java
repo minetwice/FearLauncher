@@ -39,13 +39,24 @@ public class FearPerformanceMode {
             int cores = Runtime.getRuntime().availableProcessors();
             boolean strong = cores >= 8;
 
+            // The chip decides the distance, not the core count: eight cores is a 2019
+            // mid-range part and a current flagship alike.
+            FearSocProfile.Profile soc = FearSocProfile.get();
+            int rd = soc.renderDistance;
+
+            // A hot phone throttles whatever it is told to draw, so draw less while it is hot.
+            if (FearSocProfile.isThrottling()) {
+                rd = Math.max(4, rd - 3);
+                Log.i(TAG, "device is hot, render distance lowered to " + rd);
+            }
+
             // Never cap the frame rate and never sync it to the panel.
             set("maxFps", MAX_FPS);
             set("enableVsync", "false");
 
             // The single biggest lever in the game.
-            set("renderDistance", strong ? "8" : "6");
-            set("simulationDistance", strong ? "8" : "6");
+            set("renderDistance", String.valueOf(rd));
+            set("simulationDistance", String.valueOf(rd));
 
             // Cheap wins that cost almost nothing visually.
             set("graphicsMode", "0");          // fast graphics
@@ -68,7 +79,8 @@ public class FearPerformanceMode {
             set("menuBackgroundBlurriness", "0");
 
             MCOptionUtils.save();
-            Log.i(TAG, "performance mode applied (strong=" + strong + ")");
+            Log.i(TAG, "performance mode applied (soc=" + soc.name + ", strong=" + strong
+                    + ", rd=" + rd + ")");
             return true;
         } catch (Throwable t) {
             // Never let a settings tune break a launch.
