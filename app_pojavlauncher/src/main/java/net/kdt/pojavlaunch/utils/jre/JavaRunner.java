@@ -101,34 +101,39 @@ public class JavaRunner {
         int cpus = Math.max(1, java.lang.Runtime.getRuntime().availableProcessors());
         int chunkThreads = Math.max(2, cpus - 1);
 
-        // Advanced High-FPS Cotton-Smooth G1GC Tuning & Low-Latency Memory Management
-        userArguments.add("-XX:+UseG1GC");
-        // A 10 ms pause target makes G1 collect in small, frequent bursts - which is
-        // exactly the wrong shape for a phone that spends its startup loading mods. 35 ms
-        // is a tight-but-safe mobile target now that the young generation is sized below,
-        // so collections are a touch shorter without turning into a stutter storm.
-        userArguments.add("-XX:MaxGCPauseMillis=35");
-        userArguments.add("-XX:InitiatingHeapOccupancyPercent=45");
-        userArguments.add("-XX:G1ReservePercent=15");
-        userArguments.add("-XX:+DisableExplicitGC");
-        userArguments.add("-XX:+ParallelRefProcEnabled");
-        // String deduplication is paid for on every collection and competes with the mod
-        // loading it is supposed to make room for. Not worth it at this heap size.
-        userArguments.add("-XX:+OptimizeStringConcat");
-        userArguments.add("-XX:-UseBiasedLocking");
-        userArguments.add("-XX:+UnlockExperimentalVMOptions");
-        // Stop the JVM writing hsperfdata to disk: that periodic write is a known
-        // source of multi-frame hitches while the game is running.
-        userArguments.add("-XX:+PerfDisableSharedMem");
-        // Size the young generation explicitly so short-lived per-frame garbage is
-        // collected cheaply instead of being promoted into the old generation.
-        userArguments.add("-XX:G1NewSizePercent=20");
-        userArguments.add("-XX:G1MaxNewSizePercent=40");
-        // Fewer, larger survivor spaces: short-lived frame garbage dies in the young
-        // generation instead of being promoted on the way through.
-        userArguments.add("-XX:SurvivorRatio=32");
-        // A larger heap region cuts the number of regions G1 has to scan per collection.
-        userArguments.add("-XX:G1HeapRegionSize=8M");
+        /* Shenandoah and G1 cannot both be selected: the JVM exits with "Multiple garbage
+           collectors selected" before Minecraft starts. When the caller already asked for
+           Shenandoah, the G1 set below is not added at all. */
+        if (!userArguments.contains("-XX:+UseShenandoahGC")) {
+            // Advanced High-FPS Cotton-Smooth G1GC Tuning & Low-Latency Memory Management
+            userArguments.add("-XX:+UseG1GC");
+            // A 10 ms pause target makes G1 collect in small, frequent bursts - which is
+            // exactly the wrong shape for a phone that spends its startup loading mods. 35 ms
+            // is a tight-but-safe mobile target now that the young generation is sized below,
+            // so collections are a touch shorter without turning into a stutter storm.
+            userArguments.add("-XX:MaxGCPauseMillis=35");
+            userArguments.add("-XX:InitiatingHeapOccupancyPercent=45");
+            userArguments.add("-XX:G1ReservePercent=15");
+            userArguments.add("-XX:+DisableExplicitGC");
+            userArguments.add("-XX:+ParallelRefProcEnabled");
+            // String deduplication is paid for on every collection and competes with the mod
+            // loading it is supposed to make room for. Not worth it at this heap size.
+            userArguments.add("-XX:+OptimizeStringConcat");
+            userArguments.add("-XX:-UseBiasedLocking");
+            userArguments.add("-XX:+UnlockExperimentalVMOptions");
+            // Stop the JVM writing hsperfdata to disk: that periodic write is a known
+            // source of multi-frame hitches while the game is running.
+            userArguments.add("-XX:+PerfDisableSharedMem");
+            // Size the young generation explicitly so short-lived per-frame garbage is
+            // collected cheaply instead of being promoted into the old generation.
+            userArguments.add("-XX:G1NewSizePercent=20");
+            userArguments.add("-XX:G1MaxNewSizePercent=40");
+            // Fewer, larger survivor spaces: short-lived frame garbage dies in the young
+            // generation instead of being promoted on the way through.
+            userArguments.add("-XX:SurvivorRatio=32");
+            // A larger heap region cuts the number of regions G1 has to scan per collection.
+            userArguments.add("-XX:G1HeapRegionSize=8M");
+        }
         // Pre-fault the whole heap at startup so the OS never page-faults it mid-game.
         // This is the single biggest micro-stutter win, but it costs startup time and
         // real RAM, so it is gated on the device actually having enough memory.
