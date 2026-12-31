@@ -113,6 +113,18 @@ public class LauncherPreferences {
             }
             DEFAULT_PREF.edit().putBoolean("fear_renderer_ltw_migrated", true).apply();
         }
+        /* A renderer that did not come up on the last launch: move to the next one in the chain
+           and clear the flag, so the next start is on a renderer that can actually run. */
+        if (DEFAULT_PREF.getBoolean("fear_renderer_failed", false)) {
+            String next = net.kdt.pojavlaunch.utils.FearRendererFallback.next(PREF_RENDERER);
+            DEFAULT_PREF.edit().putBoolean("fear_renderer_failed", false).apply();
+            if (next != null) {
+                PREF_RENDERER = next;
+                DEFAULT_PREF.edit().putString("renderer", next).apply();
+                android.util.Log.i("LauncherPreferences",
+                        "last launch failed on the renderer, moved to " + next);
+            }
+        }
         PREF_BUTTONSIZE = DEFAULT_PREF.getInt("buttonscale", 100);
         PREF_MOUSESCALE = DEFAULT_PREF.getInt("mousescale", 100)/100f;
         PREF_MOUSESPEED = ((float)DEFAULT_PREF.getInt("mousespeed",100))/100f;
