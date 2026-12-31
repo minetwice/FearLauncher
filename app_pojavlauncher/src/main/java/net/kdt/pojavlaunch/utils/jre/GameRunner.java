@@ -223,7 +223,11 @@ public class GameRunner {
         if(versionSpecificNativesDir.exists()) {
             String dirPath = versionSpecificNativesDir.getAbsolutePath();
             javaArgList.add("-Djava.library.path="+dirPath+":"+Tools.NATIVE_LIB_DIR);
-            javaArgList.add("-Djna.boot.library.path="+dirPath);
+            /* The launcher's own native directory holds libjnidispatch.so for this ABI. Without it
+               JNA falls back to looking for com/sun/jna/linux-arm64/libjnidispatch.so on the
+               classpath, which no desktop JNA jar carries, and the game dies in oshi/Udev. */
+            javaArgList.add("-Djna.boot.library.path="+dirPath+":"+Tools.NATIVE_LIB_DIR);
+            javaArgList.add("-Djna.library.path="+Tools.NATIVE_LIB_DIR);
         }
 
         File lwjglExtractDir = new File(Tools.DIR_CACHE, "lwjgl_native/"+versionId);
